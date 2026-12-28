@@ -3173,7 +3173,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.1.0';
+const GAME_VERSION='2.1.1';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -3253,7 +3253,7 @@ function settingsScreen(){
 function menuScreen(){
   const chip=(ic,v)=>`<span>${icon(ic)}<b>${v}</b></span>`;
   return`<div class="mtop"><div class="mbar">${chip('coin',data.money<10000?data.money:data.money<1e6?Math.floor(data.money/1000)+'K':(data.money/1e6).toFixed(1)+'M')}${chip('medal',data.tokens)}${chip('flag',Math.min(data.unlocked,LEVELS)+'/'+LEVELS)}</div><div class="mico"><button type="button" class="round" data-a="lang" aria-label="${T('language')}">${icon('globe')}</button><button type="button" class="round" data-a="go:files" aria-label="${T('files')}">${icon('folder')}</button></div></div>${logo()}<button type="button" class="dayb" data-a="go:daily">${icon('cal')}<span>${T('day_t')}</span>${dayAlert()?'<i></i>':''}</button>
-  <div class="mdeck">${GL?'':'<p role="alert">'+T('nogl')+'</p>'}<button type="button" class="main big play" data-a="levels" ${GL?'':'disabled'}>${icon('play')}<span>${T('playnow')}</span><small>${T('mission',{n:data.level})}</small></button>
+  <div class="mdeck">${GL?'':'<p role="alert">'+T('nogl')+'</p>'}<button type="button" class="main big play" data-a="levels" ${GL?'':'disabled'}>${icon('play')}<span>${T('playnow')}</span><small>${mName(data.level)}</small></button>
   ${hadSave&&GL&&data.run?btn('cont',T('cont'),'cont',0,'swap'):''}
   <div class="tri">${[['go:shop','shop','armor','c1'],['look','tab_look','shirt','c2'],['awards','tab_ach','medal','c3']].map(([a,t,ic,c])=>`<button type="button" data-a="${a}" class="tile ${c}" ${a==='look'&&!GL?'disabled':''}>${icon(ic)}<span>${T(t)}</span></button>`).join('')}</div>
   <div class="tri foot">${[['go:settings','settings','gear'],['go:about','about','info'],['go:privacy','privacy','lockdoc']].map(([a,t,ic])=>`<button type="button" data-a="${a}">${icon(ic)}<span>${T(t)}</span></button>`).join('')}</div>${storageOK?'':'<p>'+T('nosave')+'</p>'}</div>`;
@@ -3280,13 +3280,13 @@ function adNext(go){AD.fn=null;let did=false,shown=false;const end=()=>{if(did)r
 Object.assign(ICONS,{cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',share:'<circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.300 10.800l6.400-3.500M8.300 13.200l6.400 3.500"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/>'});
 Object.assign(CAMO,{ocean:[0,'#2fb4d8','#1f6fb8','#8fe8f0','#174a88'],candy:[2,'#ff8ac0','#a04ac8','#ffd0e4','#6a2f98'],sunset:[0,'#ff9a4a','#e0486a','#ffd46a','#7a3a94'],galaxy:[3,'#5a48d8','#2a2070','#ff7ae8','#181448']});
 for(const k of['ocean','candy','sunset','galaxy'])COS.camo[k]={day:1};
-Object.assign(STR.ar,{r_t1:'وسام واحد',day_t:'اليوميات',day_r:'مكافأة كل يوم',day_n:'اليوم {n}',day_get:'استلم مكافأة اليوم',day_done:'استلمتها. مكافأة جديدة بكرة',day_keep:'إذا فاتك يوم تكمّل من مكانك',day_q:'مهام اليوم',day_all:'أنجز المهام الثلاث: {s}',day_claim:'استلم',
+Object.assign(STR.ar,{end_n:'بلا نهاية {n}',end_start:'ابدأ بلا نهاية {n}',end_open:'شاشة الختام',end_t:'ختمت اللعبة!',end_s:'خلّصت المئة مهمة كلها. الجيش فخور فيك يا قائد',end_b:'زعماء هزمتهم',end_g:'بوابات عبرتها',end_best:'أعلى مرحلة لك في بلا نهاية',end_more:'طور بلا نهاية',end_hint:'مهمات من مناطق سبق زرتها، وكل وحدة أصعب من اللي قبلها. لوين بتوصل؟',end_text:'ختمت المئة مهمة في زحف الجيش وهزمت {k} عدو. تقدر تلحقني؟ {u}',r_t1:'وسام واحد',day_t:'اليوميات',day_r:'مكافأة كل يوم',day_n:'اليوم {n}',day_get:'استلم مكافأة اليوم',day_done:'استلمتها. مكافأة جديدة بكرة',day_keep:'إذا فاتك يوم تكمّل من مكانك',day_q:'مهام اليوم',day_all:'أنجز المهام الثلاث: {s}',day_claim:'استلم',
  q_kills:'اهزم {n} عدو',q_gates:'اعبر {n} بوابة',q_abil:'استخدم القدرات {n} مرات',q_wins:'اكسب {n} مهمات',q_barrels:'فجّر {n} براميل',q_spgates:'اعبر {n} بوابات خاصة',
  ch_t:'تحدي اليوم',ch_s:'نفس الخريطة والسلاح لكل اللاعبين. قوة الأعداء على قد مستواك',ch_go:'ابدأ التحدي',ch_best:'أفضل نتيجة لك اليوم',ch_prize:'جائزة أول فوز',ch_won:'أنجزت تحدي اليوم',ch_lost:'انتهى التحدي',ch_score:'نقاطك',ch_new:'رقم جديد لك اليوم',ch_share:'شارك نتيجتك',ch_wa:'أرسلها واتساب',ch_again:'أعد التحدي',ch_text:'لعبت تحدي اليوم في زحف الجيش وجبت {n} نقطة. تقدر تغلبني؟ {u}',ch_copied:'انتسخ النص، الصقه وين ما تبي',ch_next:'التحدي الجديد بعد {h} ساعة و{m} دقيقة',
  code_t:'نقل التقدم',code_s:'رمز يحفظ تقدمك أو ينقله لجهاز ثاني',code_mine:'رمز تقدمك',code_hint:'انسخ الرمز واحفظه في الملاحظات. اللي معه الرمز ياخذ نسخة من تقدمك، وأي تقدم بعد النسخ ما ينحفظ فيه.',code_copy:'انسخ الرمز',code_ok:'انتسخ الرمز',code_sel:'حدّدت لك الرمز، انسخه يدويًا',code_in:'استرجع تقدمك',code_ph:'الصق الرمز هنا',code_use:'استخدم الرمز',code_bad:'الرمز غير صحيح أو ناقص. انسخه كامل وجرّب مرة ثانية',code_sure:'سيحل هذا الرمز مكان تقدمك الحالي. متأكد؟',
  pin_t:'لا يضيع تقدمك',pin_s:'سفاري ممكن يمسح تقدمك إذا غبت عن اللعبة أيام. ثبّتها: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وانقل تقدمك لها بالرمز',lockDay:'من المكافآت اليومية',
  k_ocean:'محيط',k_candy:'حلوى',k_sunset:'غروب',k_galaxy:'مجرّة'});
-Object.assign(STR.en,{r_t1:'1 medal',day_t:'Daily',day_r:'Reward every day',day_n:'Day {n}',day_get:'Collect today’s reward',day_done:'Collected. A new one arrives tomorrow',day_keep:'Miss a day and you continue where you stopped',day_q:'Today’s tasks',day_all:'Finish all three: {s}',day_claim:'Collect',
+Object.assign(STR.en,{end_n:'Endless {n}',end_start:'Start endless {n}',end_open:'Victory screen',end_t:'Game complete!',end_s:'All one hundred missions are done. The army is proud of you, commander',end_b:'Bosses beaten',end_g:'Gates passed',end_best:'Your best in endless',end_more:'Endless mode',end_hint:'Missions from places you know, each harder than the last. How far can you go?',end_text:'I finished all 100 missions in Army March and beat {k} enemies. Can you catch up? {u}',r_t1:'1 medal',day_t:'Daily',day_r:'Reward every day',day_n:'Day {n}',day_get:'Collect today’s reward',day_done:'Collected. A new one arrives tomorrow',day_keep:'Miss a day and you continue where you stopped',day_q:'Today’s tasks',day_all:'Finish all three: {s}',day_claim:'Collect',
  q_kills:'Defeat {n} enemies',q_gates:'Pass {n} gates',q_abil:'Use abilities {n} times',q_wins:'Win {n} missions',q_barrels:'Blow up {n} barrels',q_spgates:'Pass {n} special gates',
  ch_t:'Challenge of the day',ch_s:'Same map and weapon for every player. Enemy strength follows your level',ch_go:'Start the challenge',ch_best:'Your best today',ch_prize:'First win reward',ch_won:'Challenge complete',ch_lost:'Challenge over',ch_score:'Your score',ch_new:'Your new best today',ch_share:'Share your score',ch_wa:'Send on WhatsApp',ch_again:'Play it again',ch_text:'I scored {n} in today’s Army March challenge. Can you beat me? {u}',ch_copied:'Text copied. Paste it anywhere',ch_next:'Next challenge in {h} h {m} min',
  code_t:'Move progress',code_s:'A code that backs up your progress or moves it to another device',code_mine:'Your progress code',code_hint:'Copy the code and keep it in your notes. Anyone who has it gets a copy of your progress, and it does not include anything you do after copying.',code_copy:'Copy code',code_ok:'Code copied',code_sel:'The code is selected. Copy it by hand',code_in:'Restore progress',code_ph:'Paste the code here',code_use:'Use code',code_bad:'This code is wrong or incomplete. Copy all of it and try again',code_sure:'This code will replace your current progress. Are you sure?',
@@ -3318,7 +3318,11 @@ function finishDaily(win){const D1=today(),same=R.daily===D1.day,score=Math.roun
   dayRes={win,score,top,m,got,k:R.kills,c:R.count};data.run=null;state='over';checkAll();write('army2.auto',data);hadSave=true;sfx(win?'win':'lose');setTimeout(()=>{if(state==='over'&&dayRes)show('dailyres')},win?1500:1100)}
 const shareText=n=>T('ch_text',{n,u:'https://playarmymarch.com'});
 const chCard=()=>{const c=challenge();return`<div class="tags"><span>${icon('map')} ${T('th'+levelDef(c.n).th)}</span><span>${icon('rifle')} ${T('w_'+c.w)}</span><span>${icon('warn')} ${T('mod_'+c.mod)}</span></div>`};
-const shareRow=n=>`<div class="two">${btn('chshare',T('ch_share'),'',0,'share')}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(shareText(n))}" target="_blank" rel="noopener">${T('ch_wa')}</a></div>${note?`<p class="hint" role="status">${note}</p>`:''}`;
+const mName=n=>n>LEVELS?T('end_n',{n:n-LEVELS}):T('mission',{n}),mStart=n=>n>LEVELS?T('end_start',{n:n-LEVELS}):T('start',{n});
+/* the hundredth mission is behind him */
+const endText=()=>T('end_text',{k:data.stats.kills,u:'https://playarmymarch.com'});
+function endingScreen(){const s=data.stats,r=state==='over'&&lastResult&&lastResult.n===LEVELS?lastResult:null,nx=LEVELS+1+data.end;return`<div class="verdict won"><div class="crest">${icon('crown')}</div><small>${LEVELS}/${LEVELS}</small><h1 style="font-size:52px">${T('end_t')}</h1></div><p>${T('end_s')}</p>${toastCards()}<div class="trio">${[['target','kills',s.kills],['boss','end_b',s.bosses],['compass','end_g',s.gates]].map(([ic,l,v])=>`<div>${icon(ic)}<b>${v}</b><small>${T(l)}</small></div>`).join('')}</div>${r?card('on','coin',rewardText('c:'+r.m),T('earned')):''}${r&&r.t?card('on','medal',rewardText('t:'+r.t),T('medals')):''}${data.end?`<p>${T('end_best')}: <b>${data.end}</b></p>`:''}${shareRow(0,endText())}<section class="paper"><h3>${icon('star')} ${T('end_more')}</h3><p>${T('end_hint')}</p>${btn('lv:'+nx,mStart(nx),'main',0,'play')}</section>${btn('go:menu',T('menu'),'',0,'home')}`}
+const shareRow=(n,t=shareText(n))=>`<div class="two">${btn('chshare',T('ch_share'),'',0,'share')}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${T('ch_wa')}</a></div>${note?`<p class="hint" role="status">${note}</p>`:''}`;
 const iosWeb=()=>window.GAME_SITE&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
 function dailyScreen(){const D1=today(),open=dayOpen(),d=new Date(),left=1440-d.getHours()*60-d.getMinutes(),p=qPay();
   return topbar(T('day_t'),'cal')+`<section class="paper"><h3>${icon('crate')} ${T('day_r')}</h3><div class="week">${DAYR.map((_,i)=>{const c=dayCode(i,D1),past=open?i<D1.step:i<(D1.step||7),now=open&&i===D1.step;return`<div class="${past?'past':now?'now':''} ${i===6?'last':''}"><small>${T('day_n',{n:i+1})}</small>${icon(past?'check':rewardIcon(c))}<b>${/^[cpt]:/.test(c)?c.slice(2):T('k_'+c.split(':')[1])}</b></div>`}).join('')}</div>${btn('dayget',T(open?'day_get':'day_done'),open?'main':'',!open,open?'crate':'check')}<p class="hint">${T('day_keep')}</p></section>
@@ -3332,7 +3336,7 @@ const saveCode=()=>{const d=Object.assign({},data,{run:null});return'AM1.'+btoa(
 function readCode(t){try{t=String(t).replace(/\s+/g,'');if(!t.startsWith('AM1.')||t.length>200000)return null;const raw=JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))),num=(v,m=1e9)=>clampN(Math.floor(+v)||0,0,m);
   /* a pasted code is somebody's text: keep only what a save may hold */
   if(!raw||raw.v!==2||typeof raw.up!=='object')return null;const flags=(o,ok)=>Object.fromEntries(Object.keys(o&&typeof o==='object'?o:{}).filter(ok).map(k=>[k,num(o[k])||1]));
-  const S=STAT0(),d={v:2,gen:4,level:num(raw.level,LEVELS+1)||1,unlocked:num(raw.unlocked,LEVELS+1)||1,money:num(raw.money),tokens:num(raw.tokens),parts:num(raw.parts),up:raw.up,ab:flags(raw.ab,k=>AB[k]),slots:Array.isArray(raw.slots)?raw.slots:['grenade'],weapons:Array.isArray(raw.weapons)?raw.weapons:['rifle'],weapon:raw.weapon,support:raw.support,wl:flags(raw.wl,k=>WEAPONS[k]),fit:raw.fit&&typeof raw.fit==='object'?raw.fit:{},cos:(Array.isArray(raw.cos)?raw.cos:[]).filter(c=>typeof c==='string'&&COS[c.split(':')[0]]&&c.split(':')[1]in COS[c.split(':')[0]]),
+  const S=STAT0(),d={v:2,gen:4,level:num(raw.level,9999)||1,end:num(raw.end,9999),unlocked:num(raw.unlocked,LEVELS+1)||1,money:num(raw.money),tokens:num(raw.tokens),parts:num(raw.parts),up:raw.up,ab:flags(raw.ab,k=>AB[k]),slots:Array.isArray(raw.slots)?raw.slots:['grenade'],weapons:Array.isArray(raw.weapons)?raw.weapons:['rifle'],weapon:raw.weapon,support:raw.support,wl:flags(raw.wl,k=>WEAPONS[k]),fit:raw.fit&&typeof raw.fit==='object'?raw.fit:{},cos:(Array.isArray(raw.cos)?raw.cos:[]).filter(c=>typeof c==='string'&&COS[c.split(':')[0]]&&c.split(':')[1]in COS[c.split(':')[0]]),
    stats:Object.fromEntries(Object.keys(S).map(k=>[k,num((raw.stats||{})[k])])),ach:flags(raw.ach,k=>ACH[k]),sides:flags(raw.sides,k=>+k>0),bossk:flags(raw.bossk,k=>bossLvl(k)),ths:flags(raw.ths,k=>+k>=0),msn:flags(raw.msn,k=>MSI[k]),mile:flags(raw.mile,k=>MILE[k]),sm:Object.fromEntries(Object.keys(raw.sm||{}).filter(k=>SIDE[k]).map(k=>[k,{stars:num(raw.sm[k].stars,3),best:esc(String(raw.sm[k].best||'').slice(0,40))}])),daily:cleanDaily(raw.daily),run:null};
   for(const k in d.ab)d.ab[k]=Math.min(d.ab[k],ABMAX);return clean(d)}catch(e){return null}}
 function codeScreen(){return topbar(T('code_t'),'key')+`<section class="paper"><h3>${icon('save')} ${T('code_mine')}</h3><textarea id="codeOut" readonly rows="4" aria-label="${T('code_mine')}" dir="ltr">${saveCode()}</textarea>${btn('codecopy',T('code_copy'),'main',0,'save')}<p class="hint">${T('code_hint')}</p></section><section class="paper"><h3>${icon('load')} ${T('code_in')}</h3><textarea id="codeIn" rows="4" placeholder="${T('code_ph')}" aria-label="${T('code_in')}" dir="ltr" autocomplete="off" spellcheck="false"></textarea>${btn('codeuse',T('code_use'),'',0,'load')}</section>${note?`<p role="status">${note}</p>`:''}${btn('back',T('back'),'',0,'home')}`}
@@ -3343,7 +3347,7 @@ function dayAct(k,v){const D1=today();
   else if(k==='dayq'){const q=D1.q[+v];if(!q||q.got||qNow(q)<q.n)return;q.got=1;payAll(['c:'+qPay()]);setNote('')}
   else if(k==='dayall'){if(D1.all||!D1.q.every(q=>q.got))return;D1.all=1;payAll(ALLQ);setNote('')}
   else if(k==='chgo'){note='';if(GL){if(state!=='menu'){R=null;state='menu';FXclear()}playDaily()}}
-  else if(k==='chshare'){const t=shareText(screen==='dailyres'?dayRes.score:D1.best);if(window.GAME_SITE&&navigator.share)navigator.share({text:t}).catch(()=>{});else copyText(t,()=>setNote(T('ch_copied')),()=>{})}
+  else if(k==='chshare'){const t=screen==='ending'?endText():shareText(screen==='dailyres'?dayRes.score:D1.best);if(window.GAME_SITE&&navigator.share)navigator.share({text:t}).catch(()=>{});else copyText(t,()=>setNote(T('ch_copied')),()=>{})}
   else if(k==='codecopy'){const e=$('codeOut');copyText(e.value,()=>setNote(T('code_ok')),()=>{setNote(T('code_sel'));const q=$('codeOut');q.focus();q.select()})}
   else if(k==='codeuse'){const d=readCode($('codeIn').value);if(!d)return setNote(T('code_bad'));pending={msg:'code_sure',yes(){data=d;R=null;state='menu';checkAll();toasts=[];write('army2.auto',data);hadSave=true;gearKey2();note='';toMenu()},no(){show('code')}};show('confirm')}
 }
@@ -3355,10 +3359,10 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 const zero=o=>Object.fromEntries(Object.keys(o).map(k=>[k,0]));
 const OLDBOSS=['ironhide','commander','stalker','tank','toxin','factory','gunship','mortar','mantis','spider','colossus','tripod','worm','pyro','golem','tesla','airship','dreadnought','warlord','dragon'];
 const STAT0=()=>({kills:0,mech:0,fly:0,elites:0,barrels:0,abil:0,arsenal:1,maxwl:1,wlsum:1,bosses:0,ubosses:0,purist:0,great:0,bossclean:0,themes:0,intel:0,crates:0,gates:0,spgates:0,flawless:0,survivor:0,objs:0,wards:0,healed:0,coins:0,cosn:0,partsn:0,goldies:0,spec:2,side:0,smdone:0,smthree:0,campaign:0,ups:0,abs:1});
-const fresh=()=>({v:2,gen:4,level:1,unlocked:1,money:0,tokens:0,parts:0,up:zero(UPS),ab:{grenade:1},slots:['grenade'],weapons:['rifle'],weapon:'rifle',support:null,wl:{rifle:1},fit:Object.assign({},FIT0,{emblem:'officer',drone:'gray'}),cos:[],stats:STAT0(),ach:{},sides:{},bossk:{},ths:{},msn:{},sm:{},mile:{},daily:null,run:null});
+const fresh=()=>({v:2,gen:4,level:1,unlocked:1,money:0,tokens:0,parts:0,up:zero(UPS),ab:{grenade:1},slots:['grenade'],weapons:['rifle'],weapon:'rifle',support:null,wl:{rifle:1},fit:Object.assign({},FIT0,{emblem:'officer',drone:'gray'}),cos:[],stats:STAT0(),ach:{},sides:{},bossk:{},ths:{},msn:{},sm:{},mile:{},daily:null,end:0,run:null});
 function clean(d){ /* accept only a well formed save, and carry older saves forward */
   if(!d||d.v!==2||!d.up)return null;const b=fresh(),o=Object.assign({},b,d);o.up=Object.assign({},b.up);for(const k in b.up)o.up[k]=clampN(d.up[k]|0,0,UPMAX);
-  o.unlocked=clampN(d.unlocked|0,1,LEVELS+1);o.level=Math.max(1,d.level|0);
+  o.unlocked=clampN(d.unlocked|0,1,LEVELS+1);o.level=clampN(d.level|0,1,9999);o.end=clampN(Math.max(d.end|0,o.level-LEVELS-1),0,9999);
   o.ab=Object.assign({grenade:1},d.ab);for(const a of['grenade','air','barrier'])if(d.up[a])o.ab[a]=Math.max(o.ab[a]||0,Math.min(ABMAX,1+Math.floor(d.up[a]/2)));
   for(const k in o.ab)if(!AB[k])delete o.ab[k];o.slots=(d.slots||['grenade','air','barrier']).filter(k=>AB[k]&&o.ab[k]).slice(0,SLOTS(o.unlocked));if(!o.slots.length)o.slots=['grenade'];
   o.fit=Object.assign({},b.fit,d.fit);for(const k in COS)if(!(o.fit[k]in COS[k]))o.fit[k]=b.fit[k];o.stats=Object.assign(STAT0(),d.stats);o.ach=Object.assign({},d.ach);
@@ -3445,7 +3449,7 @@ function hq(){
   if(tab==='ach'){const all=Object.keys(ACH),got=all.filter(k=>data.ach[k]).length;
     h+=`<div class="total"><strong>${T('total')}</strong><b>${Math.round(got/all.length*100)}%</b>${bar(got/all.length)}<small>${T('unlockedN',{a:got,b:all.length})}</small></div><div class="chips">${ACATS.map(c=>{const q=all.filter(k=>ACH[k].g===c);return`<button type="button" data-a="ac:${c}" class="${achCat===c?'on':''}">${T('cat_'+c)} ${q.filter(k=>data.ach[k]).length}/${q.length}</button>`}).join('')}</div>`+
     all.filter(k=>ACH[k].g===achCat).map(k=>{const a=ACH[k],v=Math.min(a.n,data.stats[a.s]||0),r=cosReward(k),ok=data.ach[k];return`<div class="card ${ok?'on':'dim'}"><div class="badge ab_${a.g}">${icon(a.ic)}</div><div class="info"><strong>${T('h_'+k)}</strong><small>${T('hd_'+k)}</small>${bar(v/a.n)}<small>${icon('medal')} ${a.t} ${icon('coin')} ${a.c}${r.length?' · '+r.join(' · '):''}</small></div>${ok?`<span class="done">${icon('medal')}</span>`:`<b class="num sm">${v}/${a.n}</b>`}</div>`}).join('')}
-  return h+btn('lv:'+data.level,T('start',{n:data.level}),'main',0,'target')+btn('go:menu',T('menu'));
+  return h+btn('lv:'+data.level,mStart(data.level),'main',0,'target')+btn('go:menu',T('menu'));
 }
 function levelMap(){
   let h=`<header><h2>${T('levels')}</h2>${wallet()}</header><nav class="tabs duo"><button type="button" data-a="op:main" class="${opTab==='main'?'on':''}">${icon('map')}<span>${T('play')}</span></button><button type="button" data-a="op:side" class="${opTab==='side'?'on':''}">${icon('compass')}<span>${T('sides')}</span></button></nav>`;
@@ -3453,7 +3457,7 @@ function levelMap(){
   const a=chap*20;h+=`<nav class="chaps">${[0,1,2,3,4].map(c=>`<button type="button" data-a="ch:${c}" class="${chap===c?'on':''}" ${data.unlocked>c*20?'':'disabled'}>${data.unlocked>c*20?'':icon('lock')}<span>${c*20+1}–${c*20+20}</span></button>`).join('')}</nav><div class="grid">`;
   for(let i=a+1;i<=a+20;i++){const lock=i>data.unlocked,d=LV[i-1],gr=GREAT.includes(i);h+=`<button type="button" data-a="lv:${i}" class="node t${d.th} ${i===data.level?'main':''} ${d.boss?'bs':''}" ${lock?'disabled':''} aria-label="${T('mission',{n:i})} ${T('m_'+d.ms)}">${lock?icon(gr?'crown':d.boss?'boss':'lock'):`<b>${i}</b>${gr?icon('crown'):d.boss?icon('boss'):data.sides[i]?icon('medal'):''}`}</button>`}
   const n=data.level,d=levelDef(n);
-  return h+`</div><div class="brief"><strong>${T('mission',{n})} · ${T('m_'+d.ms)}</strong><span>${T('th'+d.th)} · ${T(['day','dusk','night'][d.tod])} · ${T('wx_'+d.wx)}</span></div>${btn('lv:'+n,T('start',{n}),'main',0,'target')}${data.unlocked>LEVELS?btn('lv:'+Math.max(101,data.level),T('endless')):''}${btn('go:shop',T('shop'),'',0,'armor')}${btn('go:menu',T('back'))}`;
+  return h+`</div><div class="brief"><strong>${mName(n)} · ${T('m_'+d.ms)}</strong><span>${T('th'+d.th)} · ${T(['day','dusk','night'][d.tod])} · ${T('wx_'+d.wx)}</span></div>${btn('lv:'+n,mStart(n),'main',0,'target')}${data.unlocked>LEVELS?(n>LEVELS?'':btn('lv:'+(LEVELS+1+data.end),mName(LEVELS+1+data.end),'',0,'star'))+btn('go:ending',T('end_open'),'',0,'crown'):''}${btn('go:shop',T('shop'),'',0,'armor')}${btn('go:menu',T('back'))}`;
 }
 const starRow=n=>`<span class="stars" aria-label="${T('sm_stars',{n})}">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}">${icon('star')}</i>`).join('')}</span>`;
 function sideBrief(){const k=sideId,s=SIDE[k],n=stars(k),g=smGoal(k);
@@ -3463,7 +3467,7 @@ function sideBrief(){const k=sideId,s=SIDE[k],n=stars(k),g=smGoal(k);
 const MSI={assault:'attack',breach:'breach',sabotage:'bomb',fort:'fort',rescue:'rescue',supply:'crate',destroy:'tower',escort:'truck',defend:'base',eliminate:'target',survive:'clock',bosshunt:'boss',hold:'flag',vip:'vip'};
 function briefing(){ /* mission orders and the loadout, before every deployment */
   const n=briefN,d=levelDef(n),pick=(k,a)=>`<button type="button" data-a="${a}:${k}" class="gun r${tierOf(wLvl(k))} ${(a==='bp'?data.weapon:data.support)===k?'on':''}" ${a==='bs'&&k===data.weapon?'disabled':''}><img alt="" src="${gunPic(k)}"><span>${T('w_'+k)}</span></button>`;
-  return`<header><h2>${T('mission',{n})}</h2><span class="sub">${T('th'+d.th)} · ${T(['day','dusk','night'][d.tod])} · ${T('wx_'+d.wx)}</span></header>
+  return`<header><h2>${mName(n)}</h2><span class="sub">${T('th'+d.th)} · ${T(['day','dusk','night'][d.tod])} · ${T('wx_'+d.wx)}</span></header>
   <div class="card on"><div class="badge">${icon(MSI[d.ms])}</div><div class="info"><strong>${T('m_'+d.ms)}</strong><small>${T('i_'+d.ms)}</small></div></div>
   ${d.mod?card('warn','warn',T('mod'),T('mod_'+d.mod)):''}
   <div class="card"><div class="badge">${icon('medal')}</div><div class="info"><strong>${T('side')}</strong><small>${T('sd_'+d.sd)}</small></div>${data.sides[n]?`<span class="done">${icon('medal')}</span>`:`<b class="num">+${TOKENS_SIDE}</b>`}</div>
@@ -3483,13 +3487,14 @@ function show(name){
   else if(name==='privacy')h=privacyScreen();
   else if(name==='files')h=filesScreen();
   else if(name==='daily')h=dailyScreen();
+  else if(name==='ending')h=endingScreen();
   else if(name==='dailyres')h=dailyResScreen();
   else if(name==='code')h=codeScreen();
   else if(name==='levels')h=levelMap();
   else if(name==='brief')h=briefing();
   else if(name==='shop')h=hq();
   else if(name==='sidebrief')h=sideBrief();
-  else if(name==='load'&&state==='load')h=`<div class="crest">${icon(data.fit.emblem||'officer')}</div><h2>${T('loading')}</h2><div class="meter"><i id="loadp" style="width:0"></i></div><p class="hint">${T('mission',{n:R.n})} · ${T('th'+R.th)}</p>`;
+  else if(name==='load'&&state==='load')h=`<div class="crest">${icon(data.fit.emblem||'officer')}</div><h2>${T('loading')}</h2><div class="meter"><i id="loadp" style="width:0"></i></div><p class="hint">${mName(R.n)} · ${T('th'+R.th)}</p>`;
   else if(name==='forge'){const f=forge,t=tierOf(f.l);h=`<div class="forge r${t}"><canvas id="burst"></canvas><small class="tier r${t}">${T('r'+t)}</small><h1>${T(f.l>=WMAX?'maxout':f.l%6===0?'tierdone':'tierup')}</h1><div id="stage" class="gunstage big" data-gun="${f.k}/${f.l}"></div><h2>${T('w_'+f.k)} · ${T('wlvl',{n:f.l})}</h2>${lvlBar(f.l)}<p>${T(f.l>=WMAX?'maxmsg':f.l%6===0?'donemsg':'tiermsg')}</p>${btn('forged',T('great'),'main')}</div>`}
   else if(name==='tactic')h=`<h2>${T('tacTitle')}</h2>${[['speed','speed'],['guard','armor'],['power','dmg']].map(([k,i])=>`<button type="button" data-a="tac:${k}" class="card pick"><div class="badge">${icon(i)}</div><div class="info"><strong>${T('t_'+k)}</strong><small>${T('td_'+k)}</small></div></button>`).join('')}`;
   else if(name==='save'||name==='load'){
@@ -3499,11 +3504,11 @@ function show(name){
   }
   else if(name==='settings')h=settingsScreen();
   else if(name==='gfx')h=gfxScreen();
-  else if(name==='pause')h=`<h2>${T('paused')}</h2><p>${T('mission',{n:R.n})} · ${T('m_'+R.ms)}</p><p class="hint">${T('i_'+R.ms)}</p>${btn('resume',T('resume'),'main',0,'play')}${btn('go:save',T('save'),'',0,'save')}${btn('go:load',T('load'),'',0,'load')}${btn('go:settings',T('settings'),'',0,'gear')}${btn(R.daily?'chgo':'lv:'+R.n,T('retry'),'',0,'swap')}${btn('quit',T('quit'),'',0,'exit')}`;
+  else if(name==='pause')h=`<h2>${T('paused')}</h2><p>${mName(R.n)} · ${T('m_'+R.ms)}</p><p class="hint">${T('i_'+R.ms)}</p>${btn('resume',T('resume'),'main',0,'play')}${btn('go:save',T('save'),'',0,'save')}${btn('go:load',T('load'),'',0,'load')}${btn('go:settings',T('settings'),'',0,'gear')}${btn(R.daily?'chgo':'lv:'+R.n,T('retry'),'',0,'swap')}${btn('quit',T('quit'),'',0,'exit')}`;
   else if(name==='sideresult'){const r=lastSide;h=`<div class="crest ${r.stars?'':'bad'}">${icon(r.stars?'medal':'warn')}</div><h2>${T('s_'+r.id)}</h2><div class="bigstars">${starRow(r.stars)}</div><p>${T(r.stars?'sm_done':'sm_fail')} · <b>${r.txt}</b></p>${r.got.length?`<h3>${T('sm_got')}</h3>`+r.got.map(c=>card('on',{w:'rifle',p:'gear',t:'medal',c:'coin',a:'drone'}[c.split(':')[0]]||'shirt',rewardText(c),'')).join(''):r.stars?`<p class="hint">${T('sm_none')}</p>`:''}${toastCards()}${btn('smgo:'+r.id,T('sm_again'),r.stars?'':'main',0,'swap')}${btn('op:side',T('sides'),r.stars?'main':'',0,'compass')}${btn('go:menu',T('menu'))}`}
   else if(name==='sidepause')h=`<h2>${T('paused')}</h2><p>${T('sh_'+SM.id)}</p>${btn('smres',T('resume'),'main',0,'play')}${btn('smgo:'+SM.id,T('sm_again'),'',0,'swap')}${btn('smquit',T('quit'),'',0,'exit')}`;
   else if(name==='result'){const r=lastResult,row=(ic,l,v)=>`<div class="card"><div class="badge">${icon(ic)}</div><div class="info"><strong>${l}</strong></div><b class="num">${v}</b></div>`,last=r.n===LEVELS;
-    h=`<div class="verdict ${r.win?'won':'lost'}"><div class="crest ${r.win?'':'bad'}">${icon(r.win?'officer':'skull')}</div><small>${T('mission',{n:r.n})}</small><h1>${T(r.win?'victory':'defeat')}</h1></div><h2>${T(r.win?(last?'final':'win'):'lose')}</h2><p>${r.win?(last?T('finalmsg'):T(bossDef(r.n)?'winmsg':'winmsg2',{b:T('b_'+bossDef(r.n)),c:r.c})):T('f_'+r.why)+'. '+T('losemsg')}</p>
+    h=`<div class="verdict ${r.win?'won':'lost'}"><div class="crest ${r.win?'':'bad'}">${icon(r.win?'officer':'skull')}</div><small>${mName(r.n)}</small><h1>${T(r.win?'victory':'defeat')}</h1></div><h2>${T(r.win?(last?'final':'win'):'lose')}</h2><p>${r.win?(last?T('finalmsg'):T(bossDef(r.n)?'winmsg':'winmsg2',{b:T('b_'+bossDef(r.n)),c:r.c})):T('f_'+r.why)+'. '+T('losemsg')}</p>
     ${toastCards()}${r.spec?`<div class="card on"><div class="badge">${icon('recruit')}</div><div class="info"><strong>${T('newspec',{s:T('spec_'+r.spec)})}</strong></div></div>`:''}
     <div class="trio">${[['target','kills',r.k],['soldier','lost',r.l],['coin','earned',r.m]].map(([ic,l,v])=>`<div>${icon(ic)}<b>${v}</b><small>${T(l)}</small></div>`).join('')}</div><div id="adslot"></div>${r.p?row('gear',T('parts'),'+'+r.p):''}${r.t?row('medal',T('medals'),'+'+r.t):''}
     ${btn('lv:'+data.level,r.win?(last?T('endless'):T('next')):T('retry'),'main',0,'play')}${btn('go:shop',T('shop'),'',0,'armor')}${btn('go:menu',T('menu'))}`}
@@ -3516,7 +3521,7 @@ function buildHud(){ /* one round button per equipped ability */
   $('abil').innerHTML=data.slots.map((k,i)=>`<button type="button" class="ab" data-k="${k}" style="--c:${AB[k].c}" aria-label="${T('ab_'+k)}">${icon(k)}<b></b><small>${T('ab_'+k)}</small></button>`).join('');
 }
 function play(n){data.level=n;data.run=null;newRun(n);buildHud();if(GL&&window.THREE&&!window.NOLOAD){state='load';loadN=queueMission(n);show('load');updateHud()}else begin()}
-function begin(){state='run';hideScreens();introK=1;say(T('mission',{n:R.n})+' · '+T('m_'+R.ms),2.8,MSI[R.ms]);updateHud();autosave()}
+function begin(){state='run';hideScreens();introK=1;say(mName(R.n)+' · '+T('m_'+R.ms),2.8,MSI[R.ms]);updateHud();autosave()}
 function resumeSaved(){if(data.run){R=data.run;data.run=null;FX.reset();introK=0;buildHud();if(GL){queueMission(R.n);pumpVats(1e9)}state='pause';show('pause')}else show('levels')}
 function pauseGame(){if(state!=='run')return;state='pause';autosave();show('pause')}
 function tacticalChoice(){state='pick';show('tactic')}
@@ -3527,10 +3532,10 @@ function finish(win){
   s.kills+=R.kills;for(const[a,b]of[['mech','mech'],['fly','fly'],['elites','elites'],['barrels','barrels'],['crates','crates'],['healed','healed'],['goldies','goldies']])s[a]+=R.st[b];
   data.ths[R.th]=1;if(R.side){s.side++;if(!data.sides[R.n]){data.sides[R.n]=1;tok+=TOKENS_SIDE}}
   let spec=null;data.fails=win?null:{n:R.n,k:(data.fails&&data.fails.n===R.n?data.fails.k:0)+1};
-  if(win){today().wins++;data.msn[R.ms]=(data.msn[R.ms]||0)+1;if(boss){s.bosses++;data.bossk[boss]=1;if(!R.used)s.purist++;if(R.lost<=5)s.bossclean++}s.campaign=Math.max(s.campaign,Math.min(R.n,LEVELS));if(!R.lost)s.flawless++;if(R.count<=5)s.survivor++;if(first){if(R.n%2===0)tok++;spec=Object.keys(SPEC).find(k=>SPEC[k]===R.n+1)||null}data.level=R.n+1;if(R.n<=LEVELS)data.unlocked=Math.max(data.unlocked,R.n+1)}
+  if(win){today().wins++;data.msn[R.ms]=(data.msn[R.ms]||0)+1;if(boss){s.bosses++;data.bossk[boss]=1;if(!R.used)s.purist++;if(R.lost<=5)s.bossclean++}s.campaign=Math.max(s.campaign,Math.min(R.n,LEVELS));if(!R.lost)s.flawless++;if(R.count<=5)s.survivor++;if(first){if(R.n%2===0)tok++;spec=Object.keys(SPEC).find(k=>SPEC[k]===R.n+1)||null}data.level=R.n+1;if(R.n>LEVELS)data.end=Math.max(data.end||0,R.n-LEVELS);if(R.n<=LEVELS)data.unlocked=Math.max(data.unlocked,R.n+1)}
   data.tokens+=tok;lastResult={win,n:R.n,c:R.count,k:R.kills,l:R.lost,m:total,t:tok,p:parts,why:R.why,spec};
   data.run=null;state='over';checkAll();write('army2.auto',data);hadSave=true;sfx(win?'win':'lose');chap=clampN(Math.floor((data.level-1)/20),0,4);
-  setTimeout(()=>{if(state==='over')show('result')},win?1500:1100);
+  setTimeout(()=>{if(state==='over'){note='';show(win&&lastResult.n===LEVELS?'ending':'result')}},win?1500:1100);
 }
 function toMenu(){R=null;state='menu';note='';FXclear();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(state==='run')pauseGame()});cv.addEventListener('webglcontextrestored',()=>{autosave();location.reload()});
 chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];show('menu')}
@@ -3645,7 +3650,7 @@ function objText(){const o=R.obj,a=R.arena;
   if(o.max)return T('m_'+R.ms)+(a?' · '+(['hold','sabotage'].includes(R.ms)?Math.round(o.t/o.max*100)+'%':Math.ceil(o.t)):'');if(o.need)return T('m_'+R.ms)+' · '+o.have+'/'+o.need;return T('m_'+R.ms)}
 function updateHud(){
   if(!R)return;hud.classList.toggle('cine',R.cine>0&&state==='run');const s=stats(),set=(id,v)=>{const e=$(id);if(e.textContent!==String(v))e.textContent=v};
-  set('hSold',R.count);set('hEnemy',foes().length+R.queue.length);set('hMoney',data.money+(state==='over'?0:R.earned));set('hLvl',R.n<=LEVELS?R.n+'/'+LEVELS:R.n);
+  set('hSold',R.count);set('hEnemy',foes().length+R.queue.length);set('hMoney',data.money+(state==='over'?0:R.earned));set('hLvl',R.n<=LEVELS?R.n+'/'+LEVELS:'∞ '+(R.n-LEVELS));
   const boss=R.enemies.find(e=>e.boss),p=boss&&!R.hunt||boss&&R.hunt===2?80+20*(1-boss.hp/boss.max):state==='over'&&R.bossOn?100:Math.min(1,R.dist/R.end)*80;$('prog').style.width=p+'%';
   const hv=clampN((R.count*s.hp-R.pool)/(R.peak*s.hp)*100,0,100);$('hp').style.width=hv+'%';$('hp').className=hv<30?'low':'';
   const q=R.g[0];$('ammo').style.width=(R.frenzy>0?1:q.reload>0?1-q.reload/s.rl:q.ammo/s.mag)*100+'%';$('ammo').className=q.reload>0?'reloading':'';
