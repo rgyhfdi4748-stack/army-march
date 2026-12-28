@@ -292,7 +292,7 @@ select{border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(
   <div id="fps" hidden></div>
   <div id="panel"></div>
 </div>
-<script src="three.min.js"></script><script>window.GAME_SITE=1</script><script src="game-info.js"></script>
+<script src="three.min.js"></script><script>window.GAME_SITE=1;window.GAME_ADS=0</script><script src="game-info.js"></script>
 <script>
 /* ---------- original icon set (24x24 line art) ---------- */
 const ICONS={
@@ -3251,6 +3251,22 @@ function menuScreen(){
 }
 /* the canvas draws gate signs and numbers with the same lettering as the interface; redraw them once it has arrived */
 if(document.fonts&&document.fonts.load)Promise.all(['40px Lalezar','700 20px "Baloo Bhaijaan 2"'].flatMap(f=>[document.fonts.load(f,'زحف'),document.fonts.load(f,'Army 1')])).then(()=>{for(const k in texCache){texCache[k].dispose();delete texCache[k]}for(const m of gateObjs.values())scrap(m);gateObjs.clear()}).catch(()=>{});
+/* ---------- advertising breaks (website only): an optional reward after a mission, and a break before the next one ----------
+   the game never waits on the network: with no ad, a blocker or a slow answer, play goes on at once */
+Object.assign(STR.ar,{ad_x2:'شاهد إعلانًا وضاعف غنيمتك: +{n}',ad_got:'أُضيفت {n} عملة إلى رصيدك',ad_no:'لم يكتمل الإعلان، فلم تُضف المكافأة'});
+Object.assign(STR.en,{ad_x2:'Watch an ad to double your loot: +{n}',ad_got:'{n} coins added to your balance',ad_no:'The ad was not finished, so no reward was added'});
+const AD={fn:null,busy:false,msg:'',skip:false};
+const adsOn=()=>!!(window.GAME_SITE&&window.GAME_ADS),adsLive=()=>adsOn()&&window.adsbygoogle&&window.adsbygoogle.loaded;
+const adPush=o=>(window.adsbygoogle=window.adsbygoogle||[]).push(o);
+const adHush=q=>{AD.busy=q;if(ac)try{q?ac.suspend():ac.resume()}catch(e){}};
+if(adsOn())adPush({preloadAdBreaks:'on',sound:'on'});
+function adSlot(){const e=document.getElementById('adslot'),r=lastResult;if(!e||!r)return;e.innerHTML=r.dbl?`<p class="done" role="status">${T('ad_got',{n:r.m})}</p>`:AD.fn&&r.m>0?btn('adx2',T('ad_x2',{n:r.m}),'cont',AD.busy,'coin'):AD.msg?`<p class="hint" role="status">${AD.msg}</p>`:''}
+function adOffer(){const r=lastResult;if(r&&!r.asked)AD.msg='';adSlot();if(!adsLive()||!r||r.dbl||r.asked||!(r.m>0))return;r.asked=1;AD.fn=null;AD.msg='';
+  adPush({type:'reward',name:'double_loot',beforeReward:f=>{if(lastResult===r&&screen==='result'){AD.fn=f;adSlot()}},beforeAd:()=>adHush(true),afterAd:()=>adHush(false),
+    adDismissed:()=>{AD.fn=null;AD.msg=T('ad_no');adSlot()},adViewed:()=>{if(r.dbl)return;r.dbl=1;AD.fn=null;data.money+=r.m;data.stats.coins+=r.m;checkAll();toasts=[];write('army2.auto',data);sfx('coin');adSlot()}})}
+/* a break between missions; `go` runs exactly once whatever happens */
+function adNext(go){AD.fn=null;let did=false,shown=false;const end=()=>{if(did)return;did=true;if(AD.busy)adHush(false);go()};if(!adsLive())return end();
+  adPush({type:'next',name:'next_mission',beforeAd:()=>{shown=true;adHush(true)},afterAd:()=>adHush(false),adBreakDone:end});setTimeout(()=>{if(!shown)end()},1500)}
 /* ---------- save system ---------- */
 let storageOK=true;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){storageOK=false;return null}};
@@ -3405,11 +3421,11 @@ function show(name){
   else if(name==='result'){const r=lastResult,row=(ic,l,v)=>`<div class="card"><div class="badge">${icon(ic)}</div><div class="info"><strong>${l}</strong></div><b class="num">${v}</b></div>`,last=r.n===LEVELS;
     h=`<div class="verdict ${r.win?'won':'lost'}"><div class="crest ${r.win?'':'bad'}">${icon(r.win?'officer':'skull')}</div><small>${T('mission',{n:r.n})}</small><h1>${T(r.win?'victory':'defeat')}</h1></div><h2>${T(r.win?(last?'final':'win'):'lose')}</h2><p>${r.win?(last?T('finalmsg'):T(bossDef(r.n)?'winmsg':'winmsg2',{b:T('b_'+bossDef(r.n)),c:r.c})):T('f_'+r.why)+'. '+T('losemsg')}</p>
     ${toastCards()}${r.spec?`<div class="card on"><div class="badge">${icon('recruit')}</div><div class="info"><strong>${T('newspec',{s:T('spec_'+r.spec)})}</strong></div></div>`:''}
-    <div class="trio">${[['target','kills',r.k],['soldier','lost',r.l],['coin','earned',r.m]].map(([ic,l,v])=>`<div>${icon(ic)}<b>${v}</b><small>${T(l)}</small></div>`).join('')}</div>${r.p?row('gear',T('parts'),'+'+r.p):''}${r.t?row('medal',T('medals'),'+'+r.t):''}
+    <div class="trio">${[['target','kills',r.k],['soldier','lost',r.l],['coin','earned',r.m]].map(([ic,l,v])=>`<div>${icon(ic)}<b>${v}</b><small>${T(l)}</small></div>`).join('')}</div><div id="adslot"></div>${r.p?row('gear',T('parts'),'+'+r.p):''}${r.t?row('medal',T('medals'),'+'+r.t):''}
     ${btn('lv:'+data.level,r.win?(last?T('endless'):T('next')):T('retry'),'main',0,'play')}${btn('go:shop',T('shop'),'',0,'armor')}${btn('go:menu',T('menu'))}`}
   else if(name==='confirm')h=`<p>${T(pending.msg)}</p>${btn('yes',T('yes'),'main')}${btn('no',T('no'))}`;
   else if(name==='bye')h=`<h2>${T('title')}</h2><p>${T(storageOK?'bye':'nosave')}</p>${btn('wake',T('reopen'),'main')}`;
-  panel.className='p-'+name;if(name!=='gfx')gd=null;panel.innerHTML='<div class="screen">'+h+'</div>';panel.scrollTop=0;
+  panel.className='p-'+name;if(name!=='gfx')gd=null;panel.innerHTML='<div class="screen">'+h+'</div>';panel.scrollTop=0;if(name==='result')adOffer();
 }
 function hideScreens(){panel.hidden=true;hud.hidden=false}
 function buildHud(){ /* one round button per equipped ability */
@@ -3437,6 +3453,9 @@ chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];show('menu
 function FXclear(){if(GL){const keep=R;R={n:1,th:levelDef(data.level).th,tod:0,wx:'clear',spec:{},events:[],covers:[],crates:[],allies:[],enemies:[],lanes:[],traps:[]};FX.reset();R=keep;introK=0}}
 function act(a){
   initAudio();sfx('click');const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),redraw=()=>{const y=panel.scrollTop;show(screen);panel.scrollTop=y},spend=c=>{if(data.money<c)return false;data.money-=c;sfx('coin');return true},saved=()=>{checkAll();toasts=[];autosave();redraw()};
+  if(AD.busy)return;
+  if(k==='adx2'){const f=AD.fn;AD.fn=null;adSlot();if(f)f();return}
+  if(k==='lv'&&screen==='result'&&lastResult&&lastResult.win&&!AD.skip&&adsLive()){if(AD.wait)return;AD.wait=true;return adNext(()=>{AD.wait=false;AD.skip=true;try{act(a)}finally{AD.skip=false}})}
   if(k==='pause')state==='pause'?act('resume'):pauseGame();
   else if(k==='gfx'){gfxNote='';show('gfx')}
   else if(['g','gp','gapply','greset','gauto','gback'].includes(k))gfxAct(k,v);
