@@ -330,8 +330,8 @@ textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-rad
 .archow{width:100%;box-sizing:border-box;border:4px solid var(--ink);border-radius:22px;background:#2a2059ee;padding:12px 16px;text-align:start;box-shadow:0 6px 0 var(--ink)}.archow strong{display:flex;align-items:center;gap:8px;font:400 21px var(--disp);color:var(--sun)}.archow p{margin:4px 0 0;font-size:16px;line-height:1.5;text-shadow:none}.archow .ct{color:#ffe7a8;display:flex;gap:7px;align-items:flex-start}.archow .ct .ic{flex:none;width:21px;height:21px;margin-top:2px}#sh.ar[data-g=a3] #sMsg{top:25%}@media(max-height:500px){.archow{padding:6px 12px}.archow strong{display:none}.archow p{font-size:14px;margin:0}}
 @media(max-width:350px),(max-height:620px) and (max-aspect-ratio:11/10){.archow{padding:8px 12px}.archow p{font-size:14px;line-height:1.35}.arcpk h2{font-size:27px}.arcpk>p{display:none}.arccards{gap:8px}.arccards button{min-height:74px}.arccards i{width:54px;height:54px}}
 .tabs button{position:relative}.ndot{position:absolute;top:7px;inset-inline-end:16px;width:14px;height:14px;border-radius:50%;background:#ff4a3a;border:2.5px solid var(--ink)}.arcnb{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;font-size:15px}.arcnb .ic{width:18px;height:18px}
-.mside{display:contents}.stb{inset-inline-end:auto;inset-inline-start:14px;background:linear-gradient(#ffd96a,#ffa726);color:#4a2412}
-@media(min-aspect-ratio:11/10){.mside{display:flex;gap:10px;align-self:center}.p-menu .mside{pointer-events:none}.stb{inset-inline-start:0}}
+.stbar{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:62px;padding:4px 14px;background:linear-gradient(#ffdc73,#ffa524);color:#43200f;text-align:start}.stbar>.ic{width:32px;height:32px;flex:none}.sbt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.15}.sbt strong{font:400 25px/1.1 var(--disp)}.sbt small{font:700 13.5px var(--body);color:#6a3a14}.sbt b{font-variant-numeric:tabular-nums;color:#43200f}.sbp{display:flex;gap:6px;flex:none}.sbp i{width:52px;height:50px;border:3px solid var(--ink);border-radius:13px;overflow:hidden;background:linear-gradient(var(--a),var(--b))}.sbp img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.5);transform-origin:50% 22%}.stbar em{position:absolute;top:-8px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:var(--coral);border:3px solid var(--ink)}
+@media(max-height:680px) and (max-aspect-ratio:11/10),(max-height:520px){.stbar{min-height:46px;padding:2px 12px}.stbar>.ic{width:26px;height:26px}.sbt strong{font-size:20px}.sbt small{font-size:12px}.sbp i{width:42px;height:36px;border-width:2.5px}}
 .stop{display:flex;flex-wrap:wrap;gap:8px;width:100%;justify-content:space-between;align-items:center}.stclk{display:flex;align-items:center;gap:6px;background:var(--night2);border:3px solid var(--ink);border-radius:14px;padding:3px 10px;font-size:14px}.stclk b{font:800 17px var(--body);color:var(--sun);font-variant-numeric:tabular-nums}.stclk .ic{width:18px;height:18px}
 #stage.skstage{height:min(380px,42vh);border:4px solid var(--ink);border-radius:24px;background:repeating-conic-gradient(from 0deg at 50% 60%,#ffffff1c 0 9deg,transparent 9deg 18deg),linear-gradient(var(--a),var(--b));box-shadow:inset 0 4px 0 #ffffff50}#stage.skstage #burst{z-index:3;pointer-events:none}
 .sknm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%}.sknm strong{font:400 28px/1.2 var(--disp);text-shadow:0 3px 0 var(--ink)}.sknm small{flex-basis:100%;font-size:14.5px;color:#d8cfff}.sktag{border:3px solid var(--ink);border-radius:99px;padding:0 14px;font:800 15px/1.7 var(--body);color:#fff;background:linear-gradient(var(--a),var(--b));text-shadow:0 1.5px 0 #241a45b0}
@@ -340,6 +340,10 @@ textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-rad
 .chips .cset{background:linear-gradient(#b878ff,#7a3fe0);color:#fff}.chips .ic{width:15px;height:15px}.chips .clk{opacity:.6}.setlock{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:4px solid var(--ink);border-radius:22px;padding:8px 12px;background:linear-gradient(120deg,var(--a),var(--b))}.setlock img{width:104px;flex:none}.setlock strong{font:400 21px var(--disp);text-shadow:0 2px 0 var(--ink)}.setlock p{margin:2px 0 8px;font-size:15px;line-height:1.45;color:#fff;text-shadow:0 1px 0 #241a45}
 @media(min-aspect-ratio:11/10) and (max-height:520px){#stage.skstage{height:min(250px,56vh)}.stpair .skc img{height:92px}}
 .sknm small{text-align:start}
+.sbt small{white-space:nowrap}@media(max-width:350px){.sbp i:last-child{display:none}}
+@media(min-aspect-ratio:11/10) and (max-height:520px){.p-menu .mdeck{flex-flow:row wrap}.p-menu .mdeck>*{flex:1 1 100%}.p-menu .mdeck>.stbar,.p-menu .mdeck>.cont{flex:1 1 40%;width:auto;min-width:0}.stbar:has(+.cont) .sbp{display:none}.stbar:has(+.cont) .sbt small{font-size:11px}}
+@media(min-aspect-ratio:11/10) and (max-height:520px){.p-menu .stbar{min-height:40px}.p-menu .sbp i{height:32px}.p-menu .mdeck{gap:5px}.p-menu .play{min-height:46px!important}}
+@media(min-aspect-ratio:11/10) and (max-height:520px){.p-menu .stbar,.p-menu .cont{padding-block:0;min-height:40px}.p-menu .sbt strong{font-size:18px}.p-menu .screen{padding-block:4px}}
 </style>
 </head><body><div id="wrap">
   <canvas id="c"></canvas><canvas id="o"></canvas>
@@ -3527,7 +3531,7 @@ function menuUnits(){
   for(const u of['hero','elite','gunner'])vats['M/'+u]=new Vat('M/'+u,p=>armyGeo(u==='hero'?'line':u,p,1),MPOSE,2,AM);
   vats['M/saqr']=new Vat('M/saqr',p=>heroGeo('saqr',p,1),MSAQ,1,AM);
 }
-const SAQX=[7.2,14];
+const SAQX=[9,14];
 function menuBoss(){for(let n=Math.max(1,data.level);n<=LEVELS;n++){const b=bossDef(n);if(b)return b}return'doom'}
 function menuProps(){
   const id=menuBoss();if(MS.g&&MS.bid===id&&MS.det===GX.det)return;menuDrop();MS.bid=id;MS.det=GX.det;const G0=MS.g=new THREE.Group(),{B,C,S,mesh}=kit(M_PLAIN);
@@ -3736,7 +3740,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.6.0';
+const GAME_VERSION='2.6.1';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -3819,8 +3823,9 @@ function settingsScreen(){
 }
 function menuScreen(){
   const chip=(ic,v)=>`<span>${icon(ic)}<b>${v}</b></span>`;
-  return`<div class="mtop"><div class="mbar">${chip('coin',data.money<10000?data.money:data.money<1e6?Math.floor(data.money/1000)+'K':(data.money/1e6).toFixed(1)+'M')}${chip('medal',data.tokens)}${chip('flag',Math.min(data.unlocked,LEVELS)+'/'+LEVELS)}</div><div class="mico"><button type="button" class="round" data-a="lang" aria-label="${T('language')}">${icon('globe')}</button><button type="button" class="round" data-a="go:files" aria-label="${T('files')}">${icon('folder')}</button></div></div>${logo()}<div class="mside"><button type="button" class="dayb stb" data-a="store" ${GL?'':'disabled'}>${icon('bag')}<span>${T('st_t')}</span>${storeNew()?'<i></i>':''}</button><button type="button" class="dayb" data-a="go:daily">${icon('cal')}<span>${T('day_t')}</span>${dayAlert()?'<i></i>':''}</button></div>
+  return`<div class="mtop"><div class="mbar">${chip('coin',data.money<10000?data.money:data.money<1e6?Math.floor(data.money/1000)+'K':(data.money/1e6).toFixed(1)+'M')}${chip('medal',data.tokens)}${chip('flag',Math.min(data.unlocked,LEVELS)+'/'+LEVELS)}</div><div class="mico"><button type="button" class="round" data-a="lang" aria-label="${T('language')}">${icon('globe')}</button><button type="button" class="round" data-a="go:files" aria-label="${T('files')}">${icon('folder')}</button></div></div>${logo()}<button type="button" class="dayb" data-a="go:daily">${icon('cal')}<span>${T('day_t')}</span>${dayAlert()?'<i></i>':''}</button>
   <div class="mdeck">${GL?'':'<p role="alert">'+T('nogl')+'</p>'}<button type="button" class="main big play" data-a="levels" ${GL?'':'disabled'}>${icon('play')}<span>${T('playnow')}</span><small>${mName(data.level)}</small></button>
+  ${GL?storeBar():''}
   ${hadSave&&GL&&data.run?btn('cont',T('cont'),'cont',0,'swap'):''}
   <div class="tri">${[['go:shop','shop','armor','c1'],['look','tab_look','shirt','c2'],['awards','tab_ach','medal','c3']].map(([a,t,ic,c])=>`<button type="button" data-a="${a}" class="tile ${c}" ${a==='look'&&!GL?'disabled':''}>${icon(ic)}<span>${T(t)}</span></button>`).join('')}</div>
   <div class="tri foot">${[['go:settings','settings','gear'],['go:about','about','info'],['go:privacy','privacy','lockdoc']].map(([a,t,ic])=>`<button type="button" data-a="${a}">${icon(ic)}<span>${T(t)}</span></button>`).join('')}</div>${storageOK?'':'<p>'+T('nosave')+'</p>'}</div>`;
@@ -4213,10 +4218,10 @@ function arcPay(id,win,st,o){
 }
 /* ---------- the store: two whole skins a day, the same for everyone, paid with coins from the field ---------- */
 Object.assign(ICONS,{bag:'<path d="M5 8h14l1.500 13h-17zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>'});
-Object.assign(STR.ar,{st_t:'المتجر',st_new:'سكنين جدد بعد',st_buy:'اشترِ',st_sure:'أكّد الشراء',st_own:'تملكه',st_wear:'البسه',st_on:'لابسه الحين',st_off:'انزع السكن',st_need:'باقي لك {n}',st_got:'صار لك!',st_note:'السكن شكل بس، ما يغيّر القوة. وأي سكن يفوتك يرجع يوم ثاني.',st_coll:'مجموعتك',st_miss:'يطلع في المتجر',cos_set:'السكنات',set_lock:'لابس سكن {s}',set_lock2:'انزع السكن عشان تعدّل ملابسك. ملابسك محفوظة زي ما هي',set_none:'بدون سكن',set_empty:'ما عندك سكنات للحين. شف سكنات اليوم في المتجر',
+Object.assign(STR.ar,{st_t:'المتجر',st_new:'سكنين جدد بعد',st_nw:'جديد بعد',st_buy:'اشترِ',st_sure:'أكّد الشراء',st_own:'تملكه',st_wear:'البسه',st_on:'لابسه الحين',st_off:'انزع السكن',st_need:'باقي لك {n}',st_got:'صار لك!',st_note:'السكن شكل بس، ما يغيّر القوة. وأي سكن يفوتك يرجع يوم ثاني.',st_coll:'مجموعتك',st_miss:'يطلع في المتجر',cos_set:'السكنات',set_lock:'لابس سكن {s}',set_lock2:'انزع السكن عشان تعدّل ملابسك. ملابسك محفوظة زي ما هي',set_none:'بدون سكن',set_empty:'ما عندك سكنات للحين. شف سكنات اليوم في المتجر',
   sk_1:'عادي',sk_2:'نادر',sk_3:'ملحمي',sk_4:'أسطوري',sk_hunter:'صياد البر',sk_bear:'دب القطب',sk_cowboy:'الكاوبوي',sk_chick:'الدجاجة',sk_astro:'رائد الفضاء',sk_viking:'الفايكنج',sk_mummy:'المومياء',sk_shark:'القرش',sk_robot:'الروبوت',sk_iceking:'ملك الجليد',sk_bones:'الهيكل العظمي',sk_wizard:'ساحر النجوم',sk_phoenix:'العنقاء',sk_sultan:'السلطان الذهبي',sk_darkking:'ملك الظلام',sk_storm:'سيد العاصفة',
   sf_1:'طقم كامل مع لون سلاحه',sf_2:'طقم كامل بتفاصيل أكثر ولون سلاحه',sf_3:'طقم كامل فيه أجزاء تتحرك',sf_4:'طقم متحرك، ومؤثر عند البوابات، وحركة فوز خاصة'});
-Object.assign(STR.en,{st_t:'Store',st_new:'Two new skins in',st_buy:'Buy',st_sure:'Confirm purchase',st_own:'Owned',st_wear:'Wear it',st_on:'Wearing it',st_off:'Take the skin off',st_need:'{n} to go',st_got:'It is yours!',st_note:'Skins change your look, never your strength. One you miss comes back another day.',st_coll:'Your collection',st_miss:'Appears in the store',cos_set:'Skins',set_lock:'Wearing the {s} skin',set_lock2:'Take the skin off to change your clothes. They are kept just as you left them',set_none:'No skin',set_empty:'No skins yet. See today’s skins in the store',
+Object.assign(STR.en,{st_t:'Store',st_new:'Two new skins in',st_nw:'New skins in',st_buy:'Buy',st_sure:'Confirm purchase',st_own:'Owned',st_wear:'Wear it',st_on:'Wearing it',st_off:'Take the skin off',st_need:'{n} to go',st_got:'It is yours!',st_note:'Skins change your look, never your strength. One you miss comes back another day.',st_coll:'Your collection',st_miss:'Appears in the store',cos_set:'Skins',set_lock:'Wearing the {s} skin',set_lock2:'Take the skin off to change your clothes. They are kept just as you left them',set_none:'No skin',set_empty:'No skins yet. See today’s skins in the store',
   sk_1:'Common',sk_2:'Rare',sk_3:'Epic',sk_4:'Legendary',sk_hunter:'Desert Hunter',sk_bear:'Polar Bear',sk_cowboy:'Cowboy',sk_chick:'Chicken',sk_astro:'Astronaut',sk_viking:'Viking',sk_mummy:'Mummy',sk_shark:'Shark',sk_robot:'Robot',sk_iceking:'Ice King',sk_bones:'Skeleton',sk_wizard:'Star Wizard',sk_phoenix:'Phoenix',sk_sultan:'Golden Sultan',sk_darkking:'Dark King',sk_storm:'Storm Lord',
   sf_1:'A full outfit with its own weapon paint',sf_2:'A richer full outfit with its own weapon paint',sf_3:'A full outfit with parts that move',sf_4:'A living outfit with its own gate effect and victory move'});
 const SKALL=Object.keys(SKINS),CLOTHES=['uni','helm','vest','glove','boot','pack','face','camo','skin'];
@@ -4231,14 +4236,16 @@ const storeNew=()=>(data.stSeen|0)<dayNo();
 let stSel='',stAsk='',stDay=0,stWin='';
 const toMid=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);return Math.max(0,Math.floor((m-n)/1000))};
 const clk=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');
-setInterval(()=>{if(screen!=='store'||state==='bye')return;if(stDay!==dayNo()){show('store');return}const e=$('stclk');if(e)e.textContent=clk(toMid())},1000);
+setInterval(()=>{if(screen!=='store'&&screen!=='menu'||state==='bye')return;if(stDay!==dayNo()){show(screen);return}const e=$('stclk');if(e)e.textContent=clk(toMid())},1000);
 const SKCL=['',['#a8bbdc','#5a6ea0'],['#4ab0ff','#1f5fc8'],['#b878ff','#6a2fd0'],['#ffcf55','#d8501f']],skVar=k=>`--a:${SKCL[SKINS[k].t][0]};--b:${SKCL[SKINS[k].t][1]}`;
 const skTag=k=>`<span class="sktag" style="${skVar(k)}">${T('sk_'+SKINS[k].t)}</span>`;
 /* a portrait of each skin, drawn once */
 function skinPic(k){const key='sk/'+k;if(portraits[key])return portraits[key];if(!studioInit())return'';const m=new THREE.Mesh(armyGeo('line','idle',1,skinFit(k,data.fit)),studio.mat);PR.setPixelRatio(1);PR.setSize(260,300,false);studio.base.visible=false;if(studio.m)studio.m.visible=false;m.rotation.y=.45;studio.sc.add(m);const c=studio.cm,b=SKINS[k].t===4;c.aspect=260/300;c.position.set(0,b?17:16.5,b?72:62);c.lookAt(0,b?13.6:12.9,0);c.updateProjectionMatrix();PR.render(studio.sc,c);studio.sc.remove(m);m.geometry.dispose();studio.key='';portraits[key]=PR.domElement.toDataURL();/* the live stage takes the canvas back at its own size */PR.domElement.remove();return portraits[key]}
 let skQ=0;
-function skinPics(){clearTimeout(skQ);const L=panel.querySelectorAll('img[data-sk]:not([src])');if(!L.length)return;L[0].src=skinPic(L[0].dataset.sk);skQ=setTimeout(skinPics,16)}
+function skinPics(){if(screen==='load'||state==='run')return;clearTimeout(skQ);const L=panel.querySelectorAll('img[data-sk]:not([src])');if(!L.length)return;L[0].src=skinPic(L[0].dataset.sk);skQ=setTimeout(skinPics,16)}
 const skImg=k=>`<img alt="" data-sk="${k}" ${portraits['sk/'+k]?`src="${portraits['sk/'+k]}"`:''}>`;
+/* the store's own place on the title screen, right under Play: today's pair and the time they have left */
+const storeBar=()=>`<button type="button" class="stbar" data-a="store">${icon('bag')}<span class="sbt"><strong>${T('st_t')}</strong><small>${T('st_nw')} <b id="stclk" dir="ltr">${clk(toMid())}</b></small></span><span class="sbp">${storeOf().map(k=>`<i style="${skVar(k)}">${skImg(k)}</i>`).join('')}</span>${storeNew()?'<em></em>':''}</button>`;
 function storeScreen(){const P=storeOf();stDay=dayNo();if(storeNew()){data.stSeen=stDay;autosave()}if(!P.includes(stSel))stSel=P[0];
   const k=stSel,t=SKINS[k].t,c=SKPRICE[t],own=data.skins.includes(k),on=setOn()===k,can=data.money>=c;
   return topbar(T('st_t'),'bag')+`<div class="stop"><div class="wallet">${icon('coin','gold')}<b>${num3(data.money)}</b></div><div class="stclk">${icon('clock')}<span>${T('st_new')}</span><b id="stclk" dir="ltr">${clk(toMid())}</b></div></div>
@@ -4408,7 +4415,7 @@ function show(name){
   screen=name;panel.hidden=false;hud.hidden=!['pause','tactic','load'].includes(name);$('sh').hidden=name!=='sidepause';
   wrap.dir=settings.lang==='ar'?'rtl':'ltr';document.documentElement.lang=settings.lang;
   let h='';
-  if(name==='menu')h=menuScreen();
+  if(name==='menu'){stDay=dayNo();h=menuScreen()}
   else if(name==='store')h=storeScreen();
   else if(name==='about')h=aboutScreen();
   else if(name==='privacy')h=privacyScreen();
@@ -4449,7 +4456,7 @@ function show(name){
     ${nextCard(r)}${btn('lv:'+data.level,r.win?(last?T('endless'):T('next')):T('retry'),'main',0,'play')}${btn('go:shop',T('shop'),'',0,'armor')}${btn('go:menu',T('menu'))}`}
   else if(name==='confirm')h=`<p>${T(pending.msg)}</p>${btn('yes',T('yes'),'main')}${btn('no',T('no'))}`;
   else if(name==='bye')h=`<h2>${T('title')}</h2><p>${T(storageOK?'bye':'nosave')}</p>${btn('wake',T('reopen'),'main')}`;
-  panel.className='p-'+name;if(name!=='gfx')gd=null;panel.innerHTML='<div class="screen">'+h+'</div>';panel.scrollTop=0;if(name==='result')adOffer();if(['album','daily'].includes(name)&&GL)albPics();if(['store','shop'].includes(name)&&GL)skinPics();
+  panel.className='p-'+name;if(name!=='gfx')gd=null;panel.innerHTML='<div class="screen">'+h+'</div>';panel.scrollTop=0;if(name==='result')adOffer();if(['album','daily'].includes(name)&&GL)albPics();if(['store','shop'].includes(name)&&GL)skinPics();if(name==='menu'&&GL){clearTimeout(skQ);skQ=setTimeout(skinPics,500)}
 }
 function hideScreens(){panel.hidden=true;hud.hidden=false}
 function buildHud(){ /* one round button per equipped ability */
