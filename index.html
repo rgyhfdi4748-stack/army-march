@@ -3534,6 +3534,10 @@ en:[['Introduction',['This policy explains how Army March handles information wh
 ['Children’s Privacy',['The game has no accounts, chat or user posts, and it does not knowingly ask players of any age for personal information.','The game contains cartoon combat. We suggest a parent or guardian look at it before children play. If you believe a child has sent us personal information, contact us and we will delete it.']],
 ['Privacy Policy Updates',['This policy may change when features or services are added. The updated version will be posted on this page with a new effective date.']],
 ['Contact Information',['Developer: {legal}','Email: {email}']]]};
+/* the itch.io build carries no advertising code and is hosted by itch.io, so its policy says that */
+if(window.GAME_ITCH){const I={en:['When you open the page, however, itch.io, which hosts this version, receives your browser’s request with ordinary technical details such as your IP address, browser type and time of visit, under its own privacy policy.','Hosting logs are managed by itch.io under its own policy.','The game’s own code does not create cookies. The itch.io page around it may set its own.','Advertising',['This version of the game contains no ads and no advertising code.','The separate website playarmymarch.com uses Google AdSense and has a policy of its own.'],['This version contains no analytics tool. itch.io hosts it and may measure visits to its own pages. The graphics library and fonts are bundled with the game’s own files.'],'itch.io processes technical data as described above. Any information available may be disclosed where the law requires it.'],
+ ar:['لكن عند فتح الصفحة يستقبل موقع itch.io الذي يستضيف هذه النسخة طلب متصفحك مع بيانات تقنية معتادة مثل عنوان IP ونوع المتصفح ووقت الزيارة، وفق سياسته الخاصة.','يدير موقع itch.io سجلات الاستضافة وفق سياسته الخاصة.','لا ينشئ كود اللعبة نفسه ملفات ارتباط (Cookies). وقد تنشئ صفحة itch.io المحيطة به ملفات خاصة بها.','الإعلانات',['لا تحتوي هذه النسخة على إعلانات ولا على كود إعلاني.','يستخدم الموقع المنفصل playarmymarch.com خدمة Google AdSense، وله سياسة خاصة به.'],['لا تحتوي هذه النسخة على أداة تحليلات. يستضيفها موقع itch.io وقد يقيس زيارات صفحاته. ومكتبة الرسوم والخطوط مرفقة ضمن ملفات اللعبة.'],'يعالج موقع itch.io البيانات التقنية كما هو موضح أعلاه. وقد يُكشف عن أي معلومات متاحة عندما يفرض القانون ذلك.']};
+  for(const l in I){const P=POLICY[l],t=I[l];P[1][1][1]=t[0];P[2][1][2]=t[1];P[3][1][0]=t[2];P[4]=[t[3],t[4]];P[5][1]=t[5];P[6][1][1]=t[6]}}
 const topbar=(t,ic)=>`<header class="bar"><button type="button" class="round" data-a="back" aria-label="${T('back')}">${icon('back','flip')}</button><h2>${icon(ic)} ${t}</h2></header>`;
 const logo=()=>`<div class="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path class="m0" d="M32 3l25 9v17c0 16-10 26-25 32C17 55 7 45 7 29V12z"/><path class="m1" d="M32 8.500l20 7.200V29c0 13-8 21.500-20 26.500C20 50.500 12 42 12 29V15.700z"/><path class="m2" d="M18 31l14-9 14 9v7l-14-9-14 9zM18 43l14-9 14 9v5.500l-14-8.500-14 8.500z"/><path class="m3" d="M32 11.500l1.900 3.900 4.300.6-3.100 3 .7 4.300-3.800-2-3.800 2 .7-4.300-3.100-3 4.300-.6z"/></svg><h1><b>${settings.lang==='ar'?'زحف':'Army'}</b> <b>${settings.lang==='ar'?'الجيش':'March'}</b></h1></div>`;
 function aboutScreen(){return topbar(T('about'),'info')+`<div class="paper hero2">${logo()}<p class="lead">${T('ab_intro')}</p><span class="ver">${T('version')} ${GAME_VERSION}</span></div>
@@ -3648,7 +3652,7 @@ function readCode(t){try{t=String(t).replace(/\s+/g,'');if(!t.startsWith('AM1.')
    stats:Object.fromEntries(Object.keys(S).map(k=>[k,num((raw.stats||{})[k])])),ach:flags(raw.ach,k=>ACH[k]),sides:flags(raw.sides,k=>+k>0),bossk:flags(raw.bossk,k=>bossLvl(k)),ths:flags(raw.ths,k=>+k>=0),msn:flags(raw.msn,k=>MSI[k]),mile:flags(raw.mile,k=>MILE[k]),sm:Object.fromEntries(Object.keys(raw.sm||{}).filter(k=>SIDE[k]).map(k=>[k,{stars:num(raw.sm[k].stars,3),best:esc(String(raw.sm[k].best||'').slice(0,40))}])),daily:cleanDaily(raw.daily),hero:cleanHero(raw.hero),chest:raw.chest?cleanChest(raw.chest):null,alb:flags(raw.alb,k=>ALB[k]),week:cleanWeek(raw.week),run:null};
   for(const k in d.ab)d.ab[k]=Math.min(d.ab[k],ABMAX);return clean(d)}catch(e){return null}}
 function codeScreen(){return topbar(T('code_t'),'key')+`<section class="paper"><h3>${icon('save')} ${T('code_mine')}</h3><textarea id="codeOut" readonly rows="4" aria-label="${T('code_mine')}" dir="ltr">${saveCode()}</textarea>${btn('codecopy',T('code_copy'),'main',0,'save')}<p class="hint">${T('code_hint')}</p></section><section class="paper"><h3>${icon('load')} ${T('code_in')}</h3><textarea id="codeIn" rows="4" placeholder="${T('code_ph')}" aria-label="${T('code_in')}" dir="ltr" autocomplete="off" spellcheck="false"></textarea>${btn('codeuse',T('code_use'),'',0,'load')}</section>${note?`<p role="status">${note}</p>`:''}${btn('back',T('back'),'',0,'home')}`}
-const copyText=(t,ok,no)=>{const f=()=>{no&&no()};try{navigator.clipboard.writeText(t).then(ok,f)}catch(e){f()}};
+const copyText=(t,ok,no)=>{const f=()=>{let y=0;try{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(e);e.select();y=document.execCommand('copy');e.remove()}catch(q){}y?ok():no&&no()};try{navigator.clipboard.writeText(t).then(ok,f)}catch(e){f()}};
 const setNote=t=>{const y=panel.scrollTop,s=screen;note=t;show(s);panel.scrollTop=y};
 function dayAct(k,v){const D1=today();
   if(k==='dayget'){if(!dayOpen())return;const c=dayCode(D1.step,D1);if(DAYR[D1.step]==='look')D1.look++;D1.last=dayNo();D1.step=(D1.step+1)%7;payAll([c]);setNote('')}
@@ -3823,7 +3827,7 @@ function clean(d){ /* accept only a well formed save, and carry older saves forw
   o.chest=d.chest?cleanChest(d.chest):oldChests(o);
   if(o.run&&!(o.run.v===4&&o.run.spec&&Array.isArray(o.run.enemies)))o.run=null;return o;
 }
-const settings=Object.assign({lang:'ar',music:.5,sfx:.7,camsens:.6,camspeed:5,zoom:1,height:1,control:'drag',ctrlsens:1.3,shake:true},read('army2.settings')||{});
+const settings=Object.assign({lang:window.GAME_ITCH?'en':'ar',music:.5,sfx:.7,camsens:.6,camspeed:5,zoom:1,height:1,control:'drag',ctrlsens:1.3,shake:true},read('army2.settings')||{});
 let data=clean(read('army2.auto'));
 let hadSave=!!data;
 if(!data){data=fresh();let old=0;try{old=parseInt(localStorage.getItem('armyLevel'))||0}catch(e){}if(old>1){data.level=old;data.unlocked=old;data.money=(old-1)*200;hadSave=true}}
@@ -4074,6 +4078,7 @@ const pts=new Map();let pinch=0,mid=null;
 function setZoom(z){settings.zoom=clampN(Math.round(z*100)/100,.7,1.5)}
 function pan(dx,dy){panX=clampN(panX-dx*.6,-90,90);panZ=clampN(panZ+dy*1.2,-120,260)}
 const followX=cx=>{const r=cv.getBoundingClientRect();return((cx-r.left)/r.width-.5)*(ROAD*2.5)};
+if(window.GAME_ITCH){window.focus();addEventListener('pointerdown',()=>window.focus(),true)}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{initAudio();if(state==='side')return sideDown(e);if(R&&R.cine>0){R.cine=0;return}pts.set(e.pointerId,[e.clientX,e.clientY,e.button]);try{cv.setPointerCapture(e.pointerId)}catch(x){}
   if(state==='run'&&settings.control==='follow'&&pts.size===1&&!e.button)R.tx=followX(e.clientX)});
