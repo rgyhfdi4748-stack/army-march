@@ -423,6 +423,12 @@ const SLOTS=u=>u>=40?3:u>=12?2:1;
 /* difficulty follows the mission number: there is nothing to pick */
 const curve=n=>{const t=Math.min(1,(n-1)/99),e=Math.max(0,n-100);return{t,hp:TUNE.hp*Math.pow(1+(n-1)/12,TUNE.hpx)*(1+e*.03),dmg:TUNE.dmg*Math.pow(1+(n-1)/14,TUNE.dmgx)*(1+e*.02),tele:1.25-.5*Math.pow(t,.7),coin:TUNE.coin*(1+t*TUNE.coinx)}};
 
+/* missions 11 to 70 are tougher than the curve; every other mission, endless, the daily fight and the weekly boss stay on it.
+   up to 50 the extra climbs to x1.6 health by mission 25 and holds, bar a few that were already steep. 51 to 70 average x2.5, set one by one so that none is a wall and none is a walk.
+   damage takes a share of the extra: x1.25 before 50, about x1.5 after */
+const TOUGH={15:1,16:1,28:1.4,29:1.2,48:1,50:1.3},TOUGH51=[3.1,2.9,3.4,2.8,1.4,3.4,3.3,2.6,2.4,3.3,2.3,3.1,1.8,2.4,1.8,2.8,2.8,1.5,1.9,2.1];
+const tough=n=>{const h=n<11||n>70?1:n>50?TOUGH51[n-51]:TOUGH[n]||1+.6*Math.min(1,(n-10)/15);return[h,1+(h-1)*(n>50?.36:.42)]};
+
 /* hp, speed, attack range (0 = melee), damage, cooldown, coin, wave points, first mission. fly = above the ground, r = body radius */
 const EN={
   grunt:{hp:16,sp:58,range:0,dmg:10,coin:2,pt:1,l:1},
@@ -817,7 +823,7 @@ function form(){
 function slotOf(i){const f=form(),row=Math.floor(i/f.c),k=i%f.c,inRow=Math.min(f.c,f.n-row*f.c);return[(k-(inRow-1)/2)*FILE+(row%2?FILE*.32:-FILE*.18),(f.rows-1)/2*RANK-row*RANK]}
 const armyR=()=>form().hw;
 /* dynamic help: each failed attempt at the same mission eases it a little, and winning clears it */
-const D=()=>{const c=curve(R.dl||R.n),k=1-(R.ease||0);c.hp*=k;c.dmg*=k;return c};
+const D=()=>{const c=curve(R.dl||R.n),k=1-(R.ease||0),q=R.dl?[1,1]:tough(R.n);c.hp*=k*q[0];c.dmg*=k*q[1];return c}; /* the daily fight and the weekly boss carry their own level (dl), so the extra toughness never reaches them */
 const hpMul=()=>D().hp*(R.mut?1.3:1)*(mod('swarm')?.7:1)*(mod('plated')?1.18:1);
 const dmgMul=()=>D().dmg*(R.mut?1.2:1);
 const wavePoints=()=>(TUNE.pts+TUNE.ptsx*Math.pow(D().t,.75))*(mod('swarm')?1.55:mod('rich')?1.22:1);
@@ -3481,7 +3487,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.4.0';
+const GAME_VERSION='2.4.1';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
