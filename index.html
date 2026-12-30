@@ -355,6 +355,8 @@ textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-rad
 .scb{display:flex;align-items:center;gap:9px;background:var(--night);border:3.5px solid var(--ink);border-radius:16px;padding:0 12px;font:400 32px/1.25 var(--disp);color:#fff;direction:ltr}.scb i{width:18px;height:18px;border-radius:50%;border:3px solid #fff}.scb span{opacity:.6}
 .mico{flex:none}.mbar{min-width:0;flex:0 1 auto}@media(max-width:430px){.mbar{gap:4px;font-size:15px}.mbar span{padding:2px 7px 2px 5px;gap:3px}.mbar .ic{width:18px;height:18px}}
 @media(min-aspect-ratio:11/10) and (max-height:520px){.p-menu .mnp,.p-menu .prow .play small{display:none}.p-menu .prow .mini{white-space:nowrap}}
+.arcg.all2{grid-template-columns:1fr 1fr;gap:8px}.all2 .arct{flex-direction:column;min-height:0;padding:4px 6px 9px;gap:0}.all2 .arct img{height:88px;width:auto;max-width:100%;margin:0}.all2 .arcx{align-items:center;width:100%;flex:none}.all2 .arcx strong{font-size:21px;text-align:center}.all2 .arcx .meter,.all2 .arcx small{display:none}.all2 .arcf{transform:scale(.75)}
+@media(min-aspect-ratio:11/10){.arcg.all2{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head><body><div id="wrap">
   <canvas id="c"></canvas><canvas id="o"></canvas>
@@ -3774,7 +3776,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.8.1';
+const GAME_VERSION='2.8.2';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -4378,13 +4380,13 @@ function miniPay(id,win,st,o){
 {const pay=arcPay;arcPay=(id,win,st,o)=>{const rd=aG(id).r,G=DG3[id];o.rd=rd;try{o.top=G?G[0]():0}catch(e){o.top=0}const m=miniPay(id,win,st,o),r=pay(id,win,st,o);r.mini=m;return r}}
 /* ---- its pages ---- */
 Object.assign(STR.ar,{
-  mn_t:'ميني قيمز',mn_new:'تتبدل بعد',mn_dh:'{d} يوم و{h} ساعة',mn_lock:'بعد المهمة {n}',mn_week:'لعبتين هالأسبوع',mn_next:'الجاية يوم الجمعة',mn_more:'باقي الألعاب',mn_road:'طريق الأسبوع',mn_roads:'كل جولة تزيد نقاطك. يتصفّر كل جمعة',mn_pts:'{n} نقطة',mn_day:'تحديات اليوم',mn_cups:'الكؤوس',mn_cupn:'فز بثلاث نجوم في الجولة {n} أو بعدها',mn_cup:'أخذت كأس {s}!',mn_back:'ترجع يوم {d}',mn_away:'مو من ألعاب هالأسبوع',mn_done:'تم',mn_got:'جائزة الأسبوع',lockWeek:'جائزة طريق الأسبوع: {s}',mn_away2:'مستواك وجوائزك محفوظة لين ترجع',
+  mn_t:'ميني قيمز',mn_new:'تتبدل بعد',mn_dh:'{d} يوم و{h} ساعة',mn_lock:'بعد المهمة {n}',mn_week:'لعبتين هالأسبوع',mn_next:'الجاية يوم الجمعة',mn_all:'كل الألعاب',mn_road:'طريق الأسبوع',mn_roads:'كل جولة تزيد نقاطك. يتصفّر كل جمعة',mn_pts:'{n} نقطة',mn_day:'تحديات اليوم',mn_cups:'الكؤوس',mn_cupn:'فز بثلاث نجوم في الجولة {n} أو بعدها',mn_cup:'أخذت كأس {s}!',mn_back:'ترجع يوم {d}',mn_away:'مو من ألعاب هالأسبوع',mn_done:'تم',mn_got:'جائزة الأسبوع',lockWeek:'جائزة طريق الأسبوع: {s}',mn_away2:'مستواك وجوائزك محفوظة لين ترجع',
   mg_play:'العب {n} جولات في {s}',mg_win:'فز في {s}',mg_chal:'كمّل تحدي الجولة في {s}',mg_st:'خذ ثلاث نجوم في {s}',mg_flip:'فز في قلبة اليوم',mg_top:'{s}: {u} {v} في جولة وحدة',
   mt_a1:'اهزم',mt_a2:'غطِّ بالمية',mt_a3:'اجمع تمر',mt_a4:'انزل بالمتر',mt_a5:'سجّل',mt_a6:'خل طولك',mt_a7:'دمّر بالمية',mt_a8:'اسرق ملفات',mt_a9:'غرّق سفن',mt_a10:'ارفع البرج إلى',
   k_mgmagma:'حمم',k_mgcomet:'شهاب',k_mgtide:'موجة',k_mgmask:'قناع',k_mgsunset:'غروب',arc_new:'ميني قيمز',arc_newg:'ميني قيمز',arc_sub:'لعبتين كل أسبوع، تتبدل كل جمعة. ولكل لعبة مستوى وجوائز لحالها'
 });
 Object.assign(STR.en,{
-  mn_t:'Mini Games',mn_new:'New in',mn_dh:'{d}d {h}h',mn_lock:'After mission {n}',mn_week:'This week’s two',mn_next:'Coming this Friday',mn_more:'The other games',mn_road:'Road of the week',mn_roads:'Every round adds points. It starts over each Friday',mn_pts:'{n} points',mn_day:'Today’s goals',mn_cups:'Cups',mn_cupn:'Win with three stars on round {n} or later',mn_cup:'You won the {s} cup!',mn_back:'Back on {d}',mn_away:'Not one of this week’s games',mn_done:'Done',mn_got:'Prize of the week',lockWeek:'Road of the week prize: {s}',mn_away2:'Your level and prizes are kept until it returns',
+  mn_t:'Mini Games',mn_new:'New in',mn_dh:'{d}d {h}h',mn_lock:'After mission {n}',mn_week:'This week’s two',mn_next:'Coming this Friday',mn_all:'All games',mn_road:'Road of the week',mn_roads:'Every round adds points. It starts over each Friday',mn_pts:'{n} points',mn_day:'Today’s goals',mn_cups:'Cups',mn_cupn:'Win with three stars on round {n} or later',mn_cup:'You won the {s} cup!',mn_back:'Back on {d}',mn_away:'Not one of this week’s games',mn_done:'Done',mn_got:'Prize of the week',lockWeek:'Road of the week prize: {s}',mn_away2:'Your level and prizes are kept until it returns',
   mg_play:'Play {n} rounds of {s}',mg_win:'Win a round of {s}',mg_chal:'Complete a round challenge in {s}',mg_st:'Get three stars in {s}',mg_flip:'Win today’s twist',mg_top:'{s}: {u} {v} in one round',
   mt_a1:'defeat',mt_a2:'cover %',mt_a3:'dates',mt_a4:'meters',mt_a5:'goals',mt_a6:'length',mt_a7:'destroy %',mt_a8:'files',mt_a9:'ships sunk',mt_a10:'height',
   k_mgmagma:'Magma',k_mgcomet:'Comet',k_mgtide:'Tide',k_mgmask:'Mask',k_mgsunset:'Sunset',arc_new:'Mini Games',arc_newg:'Mini Games',arc_sub:'Two games a week, changing every Friday. Each has its own level and prizes'
@@ -4397,11 +4399,11 @@ function miniRoad(){const q=MW(),P=MPRZ(pairOf(q.w)),lo=q.g?MSTEP[q.g-1]:0,k=q.g
 const goalRow=(x,i,n)=>card(n>=x.n?'on':'',n>=x.n?'check':ARC[x.id].i,goalText(x),x.r.map(rewardText).join(' · ')+` · \u2066+${x.p}\u2069`+(x.n>1&&n<x.n?` · \u2066${n}/${x.n}\u2069`:''));
 function miniPage(){const L=weekGames(),w=Math.max(mWeek(),MW0-1),N=weekGames(w+1),f=flipOf(),q=MW(),G=dayGoals(),cups=Object.keys(ARC),rest=cups.filter(k=>!L.includes(k));
   return topbar(T('mn_t'),'pad')+`<div class="stclk">${icon('clock')}<span>${T('mn_new')}</span><b id="mnclk">${dhm(toFri())}</b></div>
-  <h3>${icon('star')} ${T('mn_week')}</h3><div class="arcg">${L.map(arcTile).join('')}</div>
+  <h3>${icon('star')} ${MINI_ALL?T('mn_all')+' \u2066'+cups.length+'\u2069':T('mn_week')}</h3><div class="arcg ${MINI_ALL?'all2':''}">${(MINI_ALL?L.concat(rest):L).map(arcTile).join('')}</div>
   <button type="button" class="card pick ${flipDone()?'':'on'}" data-a="arcf"><div class="badge">${icon('dice')}</div><div class="info"><strong>${T('arc_flip')}: ${T('s_'+f.id)} · ${T('fl_'+f.m)}</strong><small>${T(flipDone()?'arc_flipd':'arc_flipn')}</small></div><b class="num">${icon('stamp')}${Math.min(STAMPN,AG().s)}</b></button>
   ${miniRoad()}<p class="hint">${T('mn_roads')}</p>
   <h3>${icon('target')} ${T('mn_day')}</h3>${G.map((x,i)=>goalRow(x,i,q.c[i])).join('')}
-  ${MINI_ALL?`<h3>${icon('pad')} ${T('mn_more')}</h3><div class="arcg">${rest.map(arcTile).join('')}</div>`:`<h3>${icon('clock')} ${T('mn_next')} · ${dateText(weekStart(w+1))}</h3><div class="arcg two2">${N.map(id=>`<div class="arct next" style="--a:${ARC[id].a};--b:${ARC[id].b}"><img alt="" src="${GL?arcPic(id):''}"><span class="arcx"><strong>${T('s_'+id)}</strong></span></div>`).join('')}</div>`}
+  ${MINI_ALL?'':`<h3>${icon('clock')} ${T('mn_next')} · ${dateText(weekStart(w+1))}</h3><div class="arcg two2">${N.map(id=>`<div class="arct next" style="--a:${ARC[id].a};--b:${ARC[id].b}"><img alt="" src="${GL?arcPic(id):''}"><span class="arcx"><strong>${T('s_'+id)}</strong></span></div>`).join('')}</div>`}
   <h3>${icon('cup')} ${T('mn_cups')} \u2066${Object.keys(q.cup).length}/${cups.length}\u2069</h3><div class="cupr">${cups.map(id=>`<span class="${q.cup[id]?'got':''}" style="--a:${ARC[id].a}">${icon(q.cup[id]?'cup':ARC[id].i)}<small>${T('s_'+id)}</small></span>`).join('')}</div><p class="hint">${T('mn_cupn',{n:CUPR})}</p>${btn('go:menu',T('back'))}`}
 const miniRes=r=>{const m=r.mini;if(!m)return'';const q=MW();return`${m.cup?card('on','cup',T('mn_cup',{s:T('s_'+r.id)}),rewardText('c:15000')):''}${m.got.map(c=>{const[a,b]=c.split(':');return card('on','flag',T('mn_got'),a==='skin'||a==='emblem'?T('cos_'+a)+': '+T('k_'+b):rewardText(c))}).join('')}${m.done.map(x=>card('on','check',goalText(x),x.r.map(rewardText).join(' · '))).join('')}<div class="total"><strong>${T('mn_road')}</strong><b>\u2066+${m.add}\u2069</b>${bar(q.g>6?1:(q.p-(q.g?MSTEP[q.g-1]:0))/(MSTEP[q.g]-(q.g?MSTEP[q.g-1]:0)))}<small>${T('mn_pts',{n:q.p})}</small></div>`};
 /* ---- tools the new games share ---- */
