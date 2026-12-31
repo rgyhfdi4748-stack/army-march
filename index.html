@@ -371,6 +371,10 @@ textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-rad
 .wkg{width:88px;height:38px;object-fit:contain}
 .wkp{height:44px;margin:-6px 0 -4px}
 .daywin{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(#ffd65c,#ffb52a);color:var(--ink);font:800 16px/1.45 var(--body);text-align:start}.daywin .ic{flex:none;width:28px;height:28px}
+/* a locked weapon shows its real looks and numbers; only the lock tells it apart */
+.wt.shut{color:var(--cream)}.wt.shut img{filter:brightness(.72) saturate(.8)}.wt.shut small{color:#ffd98a;font-weight:800}.wtl{position:absolute;top:4px;inset-inline-start:5px;width:22px;height:22px;border-radius:8px;background:var(--ink);color:var(--sun);display:grid;place-items:center}.wtl .ic{width:14px;height:14px;stroke-width:2.6}
+#stage.gunstage em.wlk{top:10px;inset-inline-end:10px;inset-inline-start:auto;transform:none;display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:var(--sun);border-radius:99px;padding:3px 12px 3px;font:800 15px/1.5 var(--body);border:2px solid var(--sun)}.wlk .ic{width:17px;height:17px}
+.cond{border-color:var(--sun)!important}.cond span{color:var(--sun)!important;font-weight:800}.cond strong{font-size:19px}.condp{display:flex;align-items:center;gap:10px}.condp .meter{flex:1;height:12px;border:2px solid var(--ink);background:#4a3c96}.condp b{flex:none;font:800 14px/1.4 var(--body)}
 </style>
 </head><body><div id="wrap">
   <canvas id="c"></canvas><canvas id="o"></canvas>
@@ -739,7 +743,7 @@ waveRear:'هجوم من الخلف',waveNarrow:'ممر ضيق',waveGuard:'حرا
 en_gunner:'رامي ثقيل',en_flamer:'قاذف لهب',en_caller:'مستدعي التعزيزات',en_jumper:'مظلي نفاث',en_wasp:'دبور',en_mortarman:'رامي هاون',en_chemist:'كيميائي',en_cloaker:'متخفٍ',en_tankette:'دبابة خفيفة',en_shocker:'صاعق',en_gyro:'مروحية صغيرة',en_warden:'السجّان',en_behemoth:'الوحش العملاق',en_goldie:'عدو ذهبي نادر',ev_goldie:'عدو ذهبي نادر: لا تخليه يهرب',ev_caller:'العدو يستدعي تعزيزات',shocked:'صعقة: توقفت أسلحتك',
 b_scorpion:'العقرب الفولاذي',b_leviathan:'وحش البحر',b_rhino:'وحيد القرن المدرع',b_train:'القطار المصفح',b_queen:'ملكة الدبابير',b_cyclops:'العملاق الأعور',b_titan:'التايتن',b_crab:'سرطان الحصار',b_wraith:'الطيف',b_hydra:'الهيدرا',b_excavator:'الحفارة العملاقة',b_sphinx:'حارس الآثار',b_overmind:'العقل الأعلى',b_saucer:'المركبة الغريبة',b_strangler:'النبتة الخانقة',b_executioner:'الجلاد',b_phoenix:'طائر النار',b_twins:'التوأم',b_orb:'العين المدارية',b_doom:'آلة النهاية',formN:'الشكل {n}',
 w_dmr:'بندقية الرماية الدقيقة',w_cryo:'قاذف التجميد',w_tesla:'سلاح الصواعق',w_swarm:'قاذف الأسراب',w_railgun:'المدفع الكهرومغناطيسي',w_plasma:'مدفع البلازما',fx_rail:'يخترق صفًا كاملًا',fx_chill:'يبطئ الأعداء',
-q1:'أساسي',q2:'متوسط',q3:'ثقيل',q4:'نادر',q5:'أسطوري',r1:'Rare · عادي',r2:'Uncommon · مميز',r3:'Epic · ملحمي',r4:'Mythic · خارق',r5:'Legendary · أسطوري',maxout:'MAXED OUT',wlvl:'مستوى {n} من 30',toTier:'الترقية التالية تفتح فئة جديدة',needParts:'{n} قطع',owned:'تملكه',howto:'شرط الفتح',
+q1:'أساسي',q2:'متوسط',q3:'ثقيل',q4:'نادر',q5:'أسطوري',r1:'Rare · عادي',r2:'Uncommon · مميز',r3:'Epic · ملحمي',r4:'Mythic · خارق',r5:'Legendary · أسطوري',maxout:'MAXED OUT',wlvl:'مستوى {n} من 30',toTier:'الترقية التالية تفتح فئة جديدة',needParts:'{n} قطع',owned:'تملكه',howto:'كيف تفتحه',w_shut:'مقفل',w_go:'كمّل المهمات',w_gom:'العب {s}',
 un_l:'أكمل المهمة {n}',un_b:'اهزم {s}',un_a:'إنجاز: {s}',un_m:'{s} بـ{n} نجوم أو أكثر',un_ms:'أكمل {n} مهمات: {s}',tierup:'فئة جديدة',tierdone:'اكتملت الفئة',tiermsg:'تغيّر شكل السلاح وزادت سرعته وخرقه للدروع',donemsg:'حصل السلاح على ختم الفئة. المستوى التالي يفتح فئة جديدة',maxmsg:'وصل السلاح لشكله النهائي',great:'رائع',
 ab_trap:'فخ متفجر',a_trap:'ألغام أمام الجيش تنفجر بأول من يقترب',slotsN:'خانات القدرات: {n} من 3',slotHint:'خانة ثانية من المهمة 12، وثالثة من المهمة 40',pickAb:'اختر قدرتك',un_side:'من مهمة: {s}',cd:'{n} ثانية',
 cos_drone:'المسيّرة',k_driver:'سائق',k_commando:'قوات خاصة',k_mechanic:'مهندس',k_storm:'عاصفة',k_elite:'نخبة',k_headset:'سماعة اتصالات',k_samurai:'محارب',k_legend:'أسطورة',k_shell:'درع خلفي',k_navy:'بحري',k_aurora:'شفق',k_range:'ميدان الرماية',k_relic:'أثري',k_radio:'إشارة',k_phoenix:'عنقاء',k_gray:'رمادي',k_scout:'استطلاع',k_hornet:'دبور',lockMile:'مكافأة المهمة {n}',lockSide:'{s} · {n} نجوم',
@@ -754,7 +758,7 @@ waveRear:'Attack from behind',waveNarrow:'Narrow passage',waveGuard:'Gate guards
 en_gunner:'Heavy Gunner',en_flamer:'Flamer',en_caller:'Radio Caller',en_jumper:'Jet Trooper',en_wasp:'Wasp',en_mortarman:'Mortar Team',en_chemist:'Chemist',en_cloaker:'Cloaker',en_tankette:'Light Tank',en_shocker:'Shocker',en_gyro:'Mini Gyro',en_warden:'Warden',en_behemoth:'Behemoth',en_goldie:'Rare Golden Enemy',ev_goldie:'A rare golden enemy: do not let it escape',ev_caller:'The enemy is calling reinforcements',shocked:'Shocked: your weapons are down',
 b_scorpion:'Steel Scorpion',b_leviathan:'Leviathan',b_rhino:'Armored Rhino',b_train:'Armored Train',b_queen:'Wasp Queen',b_cyclops:'Cyclops',b_titan:'Titan',b_crab:'Siege Crab',b_wraith:'Wraith',b_hydra:'Hydra',b_excavator:'Great Excavator',b_sphinx:'Ruin Guardian',b_overmind:'Overmind',b_saucer:'Strange Craft',b_strangler:'Strangler Vine',b_executioner:'Executioner',b_phoenix:'Fire Bird',b_twins:'The Twins',b_orb:'Orbital Eye',b_doom:'Doom Engine',formN:'Form {n}',
 w_dmr:'Marksman Rifle',w_cryo:'Cryo Thrower',w_tesla:'Tesla Gun',w_swarm:'Swarm Launcher',w_railgun:'Railgun',w_plasma:'Plasma Cannon',fx_rail:'Pierces a whole line',fx_chill:'Slows enemies',
-q1:'Basic',q2:'Medium',q3:'Heavy',q4:'Rare',q5:'Legendary',r1:'Rare',r2:'Uncommon',r3:'Epic',r4:'Mythic',r5:'Legendary',maxout:'MAXED OUT',wlvl:'Level {n} of 30',toTier:'The next upgrade opens a new class',needParts:'{n} parts',owned:'Owned',howto:'How to unlock',
+q1:'Basic',q2:'Medium',q3:'Heavy',q4:'Rare',q5:'Legendary',r1:'Rare',r2:'Uncommon',r3:'Epic',r4:'Mythic',r5:'Legendary',maxout:'MAXED OUT',wlvl:'Level {n} of 30',toTier:'The next upgrade opens a new class',needParts:'{n} parts',owned:'Owned',howto:'How to unlock',w_shut:'Locked',w_go:'Continue missions',w_gom:'Play {s}',
 un_l:'Finish mission {n}',un_b:'Defeat {s}',un_a:'Award: {s}',un_m:'{s} with {n}+ stars',un_ms:'Finish {n} missions: {s}',tierup:'New class',tierdone:'Class complete',tiermsg:'The weapon looks different, fires faster and pierces more armor',donemsg:'The weapon earned its class seal. The next level opens a new class',maxmsg:'The weapon reached its final form',great:'Great',
 ab_trap:'Explosive Trap',a_trap:'Mines ahead of the army blow up whoever comes first',slotsN:'Ability slots: {n} of 3',slotHint:'Second slot from mission 12, third from mission 40',pickAb:'Choose your ability',un_side:'From: {s}',cd:'{n} seconds',
 cos_drone:'Drone',k_driver:'Driver',k_commando:'Special Forces',k_mechanic:'Engineer',k_storm:'Storm',k_elite:'Elite',k_headset:'Headset',k_samurai:'Warrior',k_legend:'Legend',k_shell:'Back shield',k_navy:'Navy',k_aurora:'Aurora',k_range:'Range',k_relic:'Relic',k_radio:'Signal',k_phoenix:'Phoenix',k_gray:'Gray',k_scout:'Scout',k_hornet:'Hornet',lockMile:'Mission {n} gift',lockSide:'{s} · {n} stars',
@@ -3827,7 +3831,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.9.5';
+const GAME_VERSION='2.9.6';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -4627,6 +4631,11 @@ const bar=(v,next)=>`<div class="meter" role="meter" aria-valuenow="${Math.round
 const price=(a,c,lock,label)=>`<button type="button" class="price" data-a="${a}" ${data.money<c?'disabled':''} aria-label="${label||''}">${icon(lock?'lock':'coin','gold')}<span>${c}</span></button>`;
 const lockTag=n=>`<span class="lockd">${icon('lock')}${T('lockLvl',{n})}</span>`;
 function upgradeCard(k){const l=data.up[k],c=cost(k,l),full=l>=UPMAX;return`<div class="card"><div class="badge">${icon(k)}</div><div class="info"><strong>${T('up_'+k)}</strong><small>${T('d_'+k)}</small>${bar(l/UPMAX,full?0:(l+1)/UPMAX)}</div>${full?`<span class="done">${T('maxed')}</span>`:price('up:'+k,c,0,T('upgrade')+' '+T('up_'+k))}</div>`}
+/* what still stands between the player and a locked weapon: the condition, how far along it is, and a way there */
+const unMis=u=>u.l||(u.b?+bossLvl(u.b):0);
+const shortUn=u=>{const n=unMis(u),[a,b]=unDone(u);return n?T('lockLvl',{n}):u.m?T('s_'+u.m):'\u2066'+Math.floor(a)+'/'+b+'\u2069'};
+function lockCard(k){const u=WEAPONS[k].un,n=unMis(u),[a,b]=unDone(u),c=Math.min(data.stats.campaign,n),far=u.m&&data.unlocked<=SIDE[u.m].l&&!data.sm[u.m];
+  return`<div class="cond"><span>${icon('lock')} ${T('howto')}</span><strong>${unText(u)}</strong><div class="condp">${bar(n?c/n:a/b)}<b>${n?left$(Math.max(1,n-c)):'\u2066'+Math.floor(a)+' / '+b+'\u2069'}</b></div>${n||far?btn('levels',T('w_go'),'',0,'play'):u.m?btn('sm:'+u.m,T('w_gom',{s:T('s_'+u.m)}),'',0,'play'):''}</div>`}
 const tierTag=l=>`<span class="tier r${tierOf(l)}">${l>=WMAX?T('maxout'):T('r'+tierOf(l))}</span>`;
 const lvlBar=l=>`<div class="lv30" role="meter" aria-valuenow="${l}" aria-valuemin="1" aria-valuemax="30">${[1,2,3,4,5].map(t=>`<span class="r${t}">${[1,2,3,4,5,6].map(i=>`<i class="${(t-1)*6+i<=l?'on':''}"></i>`).join('')}</span>`).join('')}</div>`;
 const areaOf=w=>({blast:1.7,pellet:1.1,flame:1.6,arc:1.35,rail:1.5}[w.fx]||1);
@@ -4634,11 +4643,11 @@ function arsenal(){
   const k=wsel,w=WEAPONS[k],own=data.weapons.includes(k),l=wLvl(k),s=weaponStats(k),old=data.wl[k];data.wl[k]=Math.min(WMAX,l+1);const n=weaponStats(k);if(old===undefined)delete data.wl[k];else data.wl[k]=old;const top=l>=WMAX,[pa,pb]=unDone(w.un);
   const row=(t,a,b,max)=>{const p=Math.min(1,a/max),q=Math.min(1,b/max);return`<div class="stat"><span>${T(t)}</span><div class="meter cmp"><i style="width:${Math.min(p,q)*100}%"></i>${own&&!top&&q!==p?`<em class="${q>p?'up':'down'}" style="inset-inline-start:${Math.min(p,q)*100}%;width:${Math.max(.8,Math.abs(q-p)*100)}%"></em>`:''}</div></div>`},lg=v=>Math.log10(1+v)/Math.log10(420);
   const up=l%6===0&&!top,pr=wlParts(l);
-  return`<div class="wbig r${tierOf(l)}"><div id="stage" class="gunstage" data-gun="${k}/${l}"><small>${T('dragRotate2')}</small></div><div class="wname"><strong>${icon(k)} ${T('w_'+k)}</strong>${own?tierTag(l):`<span class="tier r${w.q}">${T('q'+w.q)}</span>`}</div><small>${T('fx_'+w.fx)}${w.chill?' · '+T('fx_chill'):''}</small>
-    ${own?`<div class="lvrow"><b>${T('wlvl',{n:l})}</b></div>${lvlBar(l)}`:`<div class="cond"><span>${icon('lock')} ${T('howto')}</span><strong>${unText(w.un)}</strong>${bar(pa/pb)}</div>`}
+  return`<div class="wbig r${tierOf(l)}"><div id="stage" class="gunstage" data-gun="${k}/${l}"><small>${T('dragRotate2')}</small>${own?'':`<em class="wlk">${icon('lock')}${T('w_shut')}</em>`}</div><div class="wname"><strong>${icon(k)} ${T('w_'+k)}</strong>${own?tierTag(l):`<span class="tier r${w.q}">${T('q'+w.q)}</span>`}</div><small>${T('fx_'+w.fx)}${w.chill?' · '+T('fx_chill'):''}</small>
+    ${own?'':lockCard(k)}<div class="lvrow"><b>${T('wlvl',{n:l})}</b></div>${lvlBar(l)}
     <div class="stats">${row('s_power',lg(s.dmg*s.rate*areaOf(w)),lg(n.dmg*n.rate*areaOf(w)),1)}${row('s_speed',s.rate,n.rate,9)}${row('s_range',s.range,n.range,620)}${row('s_acc',s.acc-.7,n.acc-.7,.3)}${row('s_recoil',s.rec,n.rec,.6)}${row('s_pierce',s.ap,n.ap,1)}${row('s_reload',4-s.rl,4-n.rl,3.4)}${s.splash?row('s_area',s.splash,n.splash,95):''}</div>
     ${own?`${top?`<p class="maxed">${T('maxout')}</p>`:`<button type="button" data-a="wl:${k}" class="main" ${data.money<wlCost(k,l)||data.parts<pr?'disabled':''}>${icon(up?'crown':'dmg')}<span>${T('wup')}</span><span class="cst">${icon('coin')}${wlCost(k,l)}${pr?` ${icon('gear')}${pr}`:''}</span></button>${up?`<small class="gold">${T('toTier')}</small>`:''}`}<div class="two">${btn('eq:'+k,T('setPrimary'),data.weapon===k?'main':'')}${btn('sup:'+k,T('setSupport'),data.support===k?'main':'',data.weapon===k)}</div>`:''}</div>
-  <div class="wgrid">${Object.keys(WEAPONS).map(q=>{const o=data.weapons.includes(q),L=wLvl(q),[a,b]=unDone(WEAPONS[q].un);return`<button type="button" data-a="ws:${q}" class="wt r${o?tierOf(L):0} ${q===k?'sel':''} ${o?'':'shut'}"><img alt="" src="${gunPic(q,o?L:1)}"><span>${T('w_'+q)}</span>${o?`<b>${L}</b>`:`<small>${icon('lock')}${WEAPONS[q].un.l?T('lockLvl',{n:WEAPONS[q].un.l}):b>1?Math.floor(a)+'/'+b:T('q'+WEAPONS[q].q)}</small>`}${data.weapon===q?`<em>${icon('rifle')}</em>`:data.support===q?`<em>${icon('mg')}</em>`:''}</button>`}).join('')}</div>`;
+  <div class="wgrid">${Object.keys(WEAPONS).map(q=>{const o=data.weapons.includes(q),L=wLvl(q),[a,b]=unDone(WEAPONS[q].un);return`<button type="button" data-a="ws:${q}" class="wt r${o?tierOf(L):0} ${q===k?'sel':''} ${o?'':'shut'}"><img alt="" src="${gunPic(q,o?L:1)}"><span>${T('w_'+q)}</span>${o?`<b>${L}</b>`:`<i class="wtl">${icon('lock')}</i><small>${shortUn(WEAPONS[q].un)}</small>`}${data.weapon===q?`<em>${icon('rifle')}</em>`:data.support===q?`<em>${icon('mg')}</em>`:''}</button>`}).join('')}</div>`;
 }
 function abilityCard(k){
   const a=AB[k],l=data.ab[k]||0,open=a.m?l>0:data.unlocked>=a.lvl,on=data.slots.includes(k);
@@ -4789,7 +4798,7 @@ function act(a){
   else if(k==='spause')pauseSide();
   else if(k==='smres'){state='side';panel.hidden=true;$('sh').hidden=false}
   else if(k==='smquit'){stopSide();opTab='side';show('levels')}
-  else if(k==='ws'){wsel=v;redraw()}
+  else if(k==='ws'){wsel=v;redraw();panel.scrollTo({top:0,behavior:'smooth'})}
   else if(k==='ac'){achCat=v;redraw()}
   else if(k==='forged'){forge=null;tab='arms';show('shop')}
   else if(k==='tab'){tab=v;show('shop')}
