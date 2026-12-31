@@ -3822,7 +3822,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.9.2';
+const GAME_VERSION='2.9.3';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -4752,8 +4752,7 @@ function finish(win){
   data.run=null;state='over';checkAll();lastResult.nu=[...openKeys()].filter(k=>!ok0.has(k));toasts=toasts.filter(t=>!t.w);write('army2.auto',data);hadSave=true;sfx(win?'win':'lose');chap=clampN(Math.floor((data.level-1)/20),0,4);
   setTimeout(()=>{if(state==='over'){note='';show(win&&lastResult.n===LEVELS?'ending':'result')}},win?1500:1100);
 }
-function toMenu(){R=null;state='menu';note='';FXclear();cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(state==='run')pauseGame()});cv.addEventListener('webglcontextrestored',()=>{autosave();location.reload()});
-chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];show('menu')}
+function toMenu(){R=null;state='menu';note='';FXclear();chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];show('menu')}
 function FXclear(){if(GL){const keep=R;R={n:1,th:levelDef(data.level).th,tod:0,wx:'clear',spec:{},events:[],covers:[],crates:[],allies:[],enemies:[],lanes:[],traps:[]};FX.reset();R=keep;introK=0}}
 function act(a){
   initAudio();sfx('click');const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1),redraw=()=>{const y=panel.scrollTop;show(screen);panel.scrollTop=y},spend=c=>{if(data.money<c)return false;data.money-=c;sfx('coin');return true},saved=()=>{checkAll();toasts=[];autosave();redraw()};
@@ -4863,7 +4862,7 @@ addEventListener('keyup',e=>{keys[e.code]=0;if(state==='side')sideKey(e.code,0)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(state==='run')pauseGame();if(state==='side')pauseSide();if(ac)ac.suspend()}else if(ac&&state!=='bye')ac.resume()});
 addEventListener('pagehide',()=>{if(['run','pause','pick'].includes(state))autosave()});
 addEventListener('resize',resize);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();pauseGame()});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(state==='run')pauseGame()});cv.addEventListener('webglcontextrestored',()=>{autosave();location.reload()});
 
 /* ---------- loop ---------- */
 let last=0,hudT=0,saveT=0;const MENUTH=[9,0,17,11,2];
@@ -4912,8 +4911,6 @@ function loop(ms){
   else if(!panel.hidden&&document.getElementById('stage'))studioFrame(dt);else if(state!=='load')frame(state==='pause'||state==='pick'?0:dt);
   if(!hud.hidden&&(hudT+=dt)>.08){hudT=0;updateHud()}
 }
-for(const e of document.querySelectorAll('[data-ic]'))e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic));
-chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];checkAll();toasts=[];featherSync();initGL();if(!GX)loadGfx();labels();muteIcon();show(hadSave&&data.unlocked>1&&!data.run&&dayOpen()?'daily':'menu');try{navigator.storage&&navigator.storage.persist&&hadSave&&navigator.storage.persist().catch(()=>{})}catch(e){}requestAnimationFrame(loop);
 /* ---------- ten side missions: each one is its own small game with its own ground and controls ---------- */
 let SM=null,lastSide=null;
 const smGoal=k=>({m1:[T('goal_s',{a:1500}),T('goal_s',{a:2800}),T('goal_s',{a:4200})],m2:[T('goal_done'),T('goal_t',{a:46})+' · '+T('cp')+' 12',T('goal_t',{a:40})+' · '+T('cp')+' 16'],m3:[T('goal_done'),T('goal_t',{a:115}),T('goal_t',{a:85})+' · '+T('goal_h',{a:'100%'})],m4:[T('goal_done'),T('goal_t',{a:62}),T('goal_t',{a:52})],m5:[T('goal_done'),T('goal_t',{a:75}),T('goal_t',{a:55})],
@@ -6179,5 +6176,11 @@ GAMES.a10={joy:0,
   over(){if(SM.dk>.3){g.globalAlpha=1;const v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,`rgba(16,8,60,${(SM.dk-.3)*.75})`);v.addColorStop(1,`rgba(40,20,110,${(SM.dk-.3)*.35})`);g.fillStyle=v;g.fillRect(0,0,W,H)}arcOver();if(SM.go)bigText(String(SM.hi),W/H<.8?.27:.3,56,SM.pd?'#7dffc0':'#fff')},
   hud(){return arcBar('md '+(Math.abs(SM.lean)>.38?'low':''),'tower',1-Math.min(1,Math.abs(SM.lean)/.62))+`<div class="arcr">${hearts(Math.max(0,SM.lives),Math.max(3,SM.lives))}${pic('star',SM.pf)}${pic('flag',SM.goal)}</div>${chalChip()}`}
 };
+/* ---------- the game starts here, and only here: this file is last, so everything the first screen may need already exists ---------- */
+for(const e of document.querySelectorAll('[data-ic]'))e.insertAdjacentHTML('afterbegin',icon(e.dataset.ic));
+chap=clampN(Math.floor((data.level-1)/20),0,4);menuTheme=MENUTH[chap];checkAll();toasts=[];featherSync();initGL();if(!GX)loadGfx();labels();muteIcon();
+/* a screen that fails to draw must never keep anyone out of the game */
+try{show(hadSave&&data.unlocked>1&&!data.run&&dayOpen()?'daily':'menu');}catch(e){console.error(e);try{show('levels')}catch(x){console.error(x);show('files')}}
+try{navigator.storage&&navigator.storage.persist&&hadSave&&navigator.storage.persist().catch(()=>{})}catch(e){}requestAnimationFrame(loop);
 </script>
 <noscript><h1>زحف الجيش | Army March</h1><p>فعّل JavaScript لتشغيل اللعبة. Turn on JavaScript to play.</p><p><a href="guide.html">دليل اللعبة</a> <a href="about.html">من نحن</a> <a href="privacy.html">سياسة الخصوصية</a> <a href="guide-en.html">Game guide</a></p></noscript></body></html>
