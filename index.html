@@ -455,7 +455,7 @@ const WEAPONS={
   battle:{dmg:8,rate:1.45,range:335,ap:.6,acc:.95,rec:.35,mag:5,rl:2,fx:'bullet',vps:12,c:'#ffcf6a',un:{l:10},q:2},
   mg:{dmg:3.3,rate:4.7,range:280,ap:.35,acc:.82,rec:.45,mag:8,rl:3,fx:'bullet',vps:26,c:'#ffd978',un:{l:14},q:2},
   sniper:{dmg:38,rate:.5,range:430,ap:1,acc:1,rec:.1,mag:7,rl:2.4,fx:'bullet',vps:7,c:'#9fe8ff',un:{m:'m1',s:2},q:2},
-  flame:{dmg:3.4,rate:5,range:155,ap:.6,acc:1,rec:0,mag:6,rl:2.4,fx:'flame',vps:12,c:'#ff8a2a',un:{b:'commander'},q:2},
+  flame:{dmg:3.4,rate:5,range:155,ap:.6,acc:1,rec:0,mag:6,rl:2.4,fx:'flame',vps:12,c:'#ff8a2a',un:{b:'toxin'},q:2},
   dmr:{dmg:17,rate:1,range:380,ap:.8,acc:.98,rec:.2,mag:6,rl:2,fx:'bullet',vps:10,c:'#ffe0a0',un:{l:22},q:2},
   glaunch:{dmg:22,rate:.45,range:275,ap:.7,acc:.9,rec:.3,mag:6,rl:2.8,fx:'blast',splash:42,vps:4,c:'#ffb24a',un:{ms:'destroy',n:3},q:3},
   charge:{dmg:46,rate:.24,range:210,ap:.85,acc:.95,rec:.2,mag:7,rl:3,fx:'blast',splash:66,vps:2.6,c:'#ffd23a',un:{m:'m3',s:1},q:3},
@@ -3827,7 +3827,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.9.4';
+const GAME_VERSION='2.9.5';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
