@@ -3403,6 +3403,11 @@ function gateHalf(o,cx,wide){
 }
 let w0A=null,dt0=0,gateOut=[],gatePunch=0;
 function gateStep(o,z,sel,k){const one=o.children.length<2;o.children.forEach((h,i)=>{const u=h.userData.veil,on=one||i===sel;if(!u)return;const q=h.userData,e=k*k*(3-2*k);q.o=(q.o||0)+((on?e:0)-(q.o||0))*(k>=1?.35:.5);q.d=(q.d||0)+((on?0:e)-(q.d||0))*.4;u.o.value=q.o;u.d.value=q.d;u.c.value.set(clampN(R.x-h.position.x,-62,62),-22);h.position.z=0;h.scale.y=1-(on?0:q.d*.0)})}
+/* the shield sits on the soldiers themselves, not on the finger they run after, and stretches to hold every one of them */
+const DOMEQ={on:0,rx:0,rz:0};
+function domeStep(dt){let x=0,z=0,ex=9,ez=9,k=1;const n=squad.length;for(const s of squad){x+=s.x;z+=s.z}x/=n;z/=n;let L=squad;if(n>11){/* one straggler does not blow the whole shield up */L=squad.slice().sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z)).slice(0,Math.floor(n*.95))}for(const s of L){ex=Math.max(ex,Math.abs(s.x-x));ez=Math.max(ez,Math.abs(s.z-z))}for(const s of L)k=Math.max(k,Math.hypot((s.x-x)/ex,(s.z-z)/ez));
+  const rx=ex*k+11,rz=ez*k+11,Q=DOMEQ,w=v=>1-Math.exp(-dt*v);if(!Q.on){Q.rx=rx*.55;Q.rz=rz*.55}Q.on=1;Q.rx=Math.max(Q.rx+(rx-Q.rx)*w(9),Q.rx>rx*.9?rx:0);Q.rz=Math.max(Q.rz+(rz-Q.rz)*w(9),Q.rz>rz*.9?rz:0);
+  domeM.visible=true;domeM.position.set(x,0,-z);domeM.scale.set(Q.rx,clampN(Math.max(Q.rx,Q.rz)*.62,36,62),Q.rz);domeM.material.uniforms.t.value=time}
 function syncObjects(){
   const seen=new Set();
   for(const v of R.events)if(v.type==='gate'&&v.z-R.dist<1700){
@@ -3513,7 +3518,7 @@ function frame(dt){
   for(const m of ringM)m.visible=false;domeM.visible=false;
   if(R){
     if(R.arena&&(R.arena.ms==='hold'||R.arena.ms==='sabotage')){const m=ringM[2];m.visible=true;m.position.set(R.arena.x,1,-R.dist);m.scale.setScalar(62);m.material.color.set(R.arena.inn?'#5fe08a':'#ffd23a');m.material.opacity=.2+Math.sin(time*4)*.05}
-    if(R.barrier>0){domeM.visible=true;domeM.position.set(R.x,0,-R.dist);const q=Math.max(form().hw,form().hd)+18;domeM.scale.set(q,q*.62,q);domeM.material.uniforms.t.value=time}
+    if(R.barrier>0&&squad.length)domeStep(dt);else DOMEQ.on=0
   }
   /* shells, jets, parachutes, pulses */
   for(let i=shells.length-1;i>=0;i--){const s=shells[i];if((s.t-=dt)<=0){if(s.mesh)scene.remove(s.mesh);if(s.boom){explosion(s.b[0],s.b[2],s.boom);if(s.pl)for(let q=0;q<8;q++)emit(1,s.b[0]+rand(40),6,s.b[2]+rand(40),rand(40),50,rand(40),'#5ff0b0',12,.5);sfx('boom')}shells.splice(i,1);continue}
@@ -3822,7 +3827,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.9.3';
+const GAME_VERSION='2.9.4';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -5269,7 +5274,7 @@ function hxView(dt,wz,trav,wy){
   if(SM.drop>0){y+=(SM.drop/HDROP)**2*420;sq=.14;if(dt>0)part(2,p.x+rand(12),y+20,p.z,0,-300,0,'#ffe9a8',3,.28)}else if(SM.leap>0){y+=Math.sin((1-SM.leap/.34)*3.14)*26;sq=.08}
   p.a.sq=sq||Math.sin(time*1.9)*.008;p.a.br0=1.25;p.a.lz=0;if(SM.hp>0||SM.over)V.put(p.x,y,p.z,p.ry,SM.hp<=0?-1.4*Math.min(1,(SM.fd=(SM.fd||0)+dt*3)):0,HSCL,SM.hit>.6?CF:HCC||(HCC=new THREE.Color(1.15,1.15,1.22)),p.a);
   hxDrawFoes(dt);drawHeroRings(dt);hxShells(dt);drawCorpses(dt);
-  SM.ring.position.set(p.x,1.1+(p.gy||0),-p.z);SM.ring.scale.setScalar(16+Math.sin(time*4));SM.dome.visible=SM.shield>0;if(SM.shield>0){SM.dome.position.set(p.x,0,-p.z);SM.dome.scale.set(34,46,34);SM.dome.material.uniforms.t.value=time}
+  SM.ring.position.set(p.x,1.1+(p.gy||0),-p.z);SM.ring.scale.setScalar(16+Math.sin(time*4));SM.dome.visible=SM.shield>0;if(SM.shield>0){SM.dome.position.set(p.x,y,-p.z);SM.dome.scale.set(34,46,34);SM.dome.material.uniforms.t.value=time}
   let ci=0,ri=0;for(const q of SM.tl){const k=1-q.t/q.max,c=q.c||'#ff3b2a';if(q.w){const m=SM.rr[ri++];if(!m)continue;m.forEach((o,i)=>{const L=(q.len||900)*(i?Math.max(.02,k):1);o.visible=true;o.material.color.set(c);o.rotation.set(-Math.PI/2,0,-q.a,'YXZ');o.rotation.order='YXZ';o.rotation.set(-Math.PI/2,-q.a,0);o.position.set(q.x+Math.sin(q.a)*L/2,1.35+i*.25,-(q.z+Math.cos(q.a)*L/2));o.scale.set(q.w,L,1)})}else{const m=SM.cc[ci++];if(!m)continue;m[0].visible=m[1].visible=true;m[0].material.color.set(c);m[1].material.color.set(c);for(const o of m)o.position.x=q.x,o.position.z=-q.z;m[0].scale.setScalar(q.r*Math.max(.05,k));m[0].material.opacity=.34;m[1].scale.setScalar(q.r)}}
   for(;ci<SM.cc.length;ci++)SM.cc[ci].forEach(m=>m.visible=false);for(;ri<SM.rr.length;ri++)SM.rr[ri].forEach(m=>m.visible=false);
   /* camera behind the right shoulder; it turns with a big target and stands back from it */
