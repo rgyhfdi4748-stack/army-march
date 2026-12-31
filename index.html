@@ -368,6 +368,9 @@ textarea{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-rad
 .mcg .skc{flex:none;width:84px;height:84px;padding:0;justify-content:center}.mcg .skc img{height:76px;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain}.mcn{color:#fff}
 @media(prefers-reduced-motion:reduce){.nzw::before{animation:none}}
 @media(min-aspect-ratio:11/10) and (max-height:520px){.p-menu .prow{grid-template-columns:.8fr 1.2fr}.p-menu .prow .mini{font-size:18px!important;gap:5px!important}.p-menu .mini small{font-size:11px;padding:1px 6px;gap:3px}.p-menu .mini small .ic{display:none}}
+.wkg{width:88px;height:38px;object-fit:contain}
+.wkp{height:44px;margin:-6px 0 -4px}
+.daywin{display:flex;align-items:center;gap:10px;margin:0;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:linear-gradient(#ffd65c,#ffb52a);color:var(--ink);font:800 16px/1.45 var(--body);text-align:start}.daywin .ic{flex:none;width:28px;height:28px}
 </style>
 </head><body><div id="wrap">
   <canvas id="c"></canvas><canvas id="o"></canvas>
@@ -597,7 +600,7 @@ const COS={
   patch:{blue:0,green:0,amber:{l:5},violet:{t:2},white:{a:'gates'},gold:{a:'spec'}},
   emblem:{officer:0,flag:0,skull:{l:5},target:{t:1},dmg:{a:'kills100'},barrier:{a:'side5'},crown:{a:'survivor'},radio:{m:'m5',s:2},phoenix:{m:'m10',s:2}},
   drone:{gray:0,scout:{m:'m7',s:1},hornet:{m:'m7',s:3}},
-  pet:{none:0,fox:0}
+  pet:{none:0,fox:{day:3}}
 };
 const PATCH={blue:'#2b86f5',green:'#2fc25a',amber:'#ff9320',violet:'#9358f5',white:'#f4f6ff',gold:'#ffc531'};
 /* achievements: category, icon, stat, goal, medals, coins */
@@ -1449,7 +1452,7 @@ const M_PLAIN=0,M_CAMO=1,M_METAL=2,M_SKIN=3,M_GLOW=4,M_HIDE=5;
 /* painted finishes that carry a pattern, some of them alive */
 const M_RAINBOW=6,M_EMBER=7,M_SCALE=8,M_SPLAT=9,M_SADU=10,M_MIRAGE=11,M_NEON=12,M_COSMIC=13,M_SHEMAGH=14;
 /* cloth and living surfaces that only whole skins wear */
-const M_WRAP=15,M_FUR=16,M_FLAME=17,M_ICE=18,M_SHADOW=19,M_STORM=20,M_BROCADE=21,M_BONE=22,M_LAVA=23;
+const M_WRAP=15,M_FUR=16,M_FLAME=17,M_ICE=18,M_SHADOW=19,M_STORM=20,M_BROCADE=21,M_BONE=22,M_LAVA=23,M_DAY=24;
 /* every colour on a model passes through here: dull tones gain body, near-blacks turn to deep indigo, greys lean cool */
 function vivid(h){const c=new THREE.Color(h),q={};c.getHSL(q);let{h:a,s,l}=q;
   if(s<.16){const k=1-s/.16;a=k>.5?.63:a;s=s+.13*k*(l<.8?1:.35);l=l<.5?.13+l*.92:l*1.02}else{const q=s;s=q<.55?q*1.3+.05:q*.62+.35;if(l<.4){l=.08+l*1.06;if(a>.55&&a<.8)s=Math.min(s,.34)}else l=Math.min(.9,l*1.02);if(a>.54&&a<.84){s*=.8;l=Math.min(.9,l+.035)}}
@@ -1514,6 +1517,10 @@ function ik(a,c,l1,l2,pole){ /* returns the elbow or knee */
 /* ---- the twelve weapons: each one is modelled separately. barrel runs along +z from the grip ---- */
 const FINISH={black:['#3d4a66','#6a7fa0','#252b44'],tan:['#d9a45c','#a8703c','#4a3340'],arctic:['#e4eef6','#8fb4d8','#3a4668'],red:['#d8372f','#7a2338','#2c1a34'],gold:['#f2b933','#b8742a','#46303a'],range:['#f4efe2','#f0702a','#333a56'],relic:['#8fb05a','#c98a3f','#3a3a48'],
   scales:['#e0362c','#a31f2a','#3a1a2a',M_SCALE],ember:['#7a1a22','#5a1220','#2a1220',M_EMBER],splat:['#ffffff','#f2f0ff','#3a4470',M_SPLAT],rainbow:['#ffffff','#ffffff','#33306a',M_RAINBOW],sadu:['#ffffff','#ffffff','#4a2a22',M_SADU],mirage:['#f0b04a','#ffd88a','#6a4426',M_MIRAGE],pulse:['#ffffff','#ffffff','#1c1638',M_NEON],cosmic:['#ffffff','#ffffff','#221a4a',M_COSMIC]};
+/* the paint of the week turns with the calendar: the look on the gun is today's */
+const DAYC=['#ffd23a','#6a64a0','#ff6a12','#2fc46a','#ff3aa8','#f0c24a','#f0243a'],DAYD=['#17458f','#2a2748','#5a1c10','#12503a','#2a1258','#8a5a18','#1c1424'],wDay=()=>(window.DAYX===undefined?new Date().getDay():window.DAYX);
+Object.defineProperty(FINISH,'days',{enumerable:true,get:()=>['#ffffff','#ffffff',DAYD[wDay()],M_DAY+wDay()]});
+const finKey=f=>f==='days'?f+wDay():f;
 const HOLD={rifle:[4.6,.1],battle:[5.2,.1],smg:[3.2,0],shotgun:[5,-.1],mg:[4.4,-.5],hmg:[4.6,1.6],sniper:[4.8,0],glaunch:[4,-.1],rocket:[3.6,-1.4],flame:[4.6,0],energy:[4.6,-.2],charge:[4.2,-.4],dmr:[5,.05],cryo:[4.6,0],tesla:[4.4,-.1],swarm:[3.8,-.7],railgun:[5,-.2],plasma:[4.2,-.7]};
 const MUZ={rifle:8.8,battle:10.7,smg:5,shotgun:9,mg:10.1,hmg:10,sniper:13.3,glaunch:6.7,rocket:8.8,flame:8.9,energy:7.9,charge:6.4,dmr:11.4,cryo:8.7,tesla:8.6,swarm:7.2,railgun:12.4,plasma:8.4};
 const TCOL=['#9aa6b8','#9aa6b8','#35c65a','#2b8cff','#a04dff','#ffb81f'];
@@ -1769,7 +1776,15 @@ void paintM(float m,vec3 q,inout vec3 b,inout vec3 e){float t=eT;
  else if(m<20.5){float k=n3(vec3(q.x*.7,q.y*.5,q.z*.7)+floor(t*7.)*3.7),f=step(.62,h3(vec3(floor(t*7.),3.,1.))),v=smoothstep(.03,.0,abs(k-.5));b=mix(vec3(.1,.17,.46),vec3(.2,.36,.82),smoothstep(.42,.6,n3(q*.45+vec3(t*.12,0.,0.))));e=vec3(.65,1.2,1.7)*v*(.35+f*1.2);}
  else if(m<21.5){vec2 g=vec2(q.x*.62+q.z*.62,q.y*.62);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;float r=length(f*vec2(1.,.8)),a=atan(f.y,f.x),d=smoothstep(.03,.0,abs(r-.25-.09*cos(a*6.)))+smoothstep(.1,.07,r);float s=smoothstep(.4,.62,n3(vec3(q.x*.3-t*.8,q.y*.3,q.z*.3)));b=mix(b,vec3(1.,.76,.2),clamp(d,0.,1.));e=vec3(1.,.66,.14)*clamp(d,0.,1.)*s*.75;}
  else if(m<22.5){float p=.5+.5*sin(t*2.2-q.y*.5);b*=.82;e=b*b*(.12+.62*p);}
- else{float k=n3(q*.46),j=n3(q*1.15+7.),c=max(smoothstep(.05,.012,abs(k-.5)),.75*smoothstep(.034,.008,abs(j-.5))),p=.5+.5*sin(t*1.9+k*26.-q.y*.35);b=mix(vec3(.13,.1,.15),vec3(.25,.18,.23),smoothstep(.42,.6,j));b=mix(b,vec3(1.,.36,.05),c);e=mix(vec3(1.25,.16,.02),vec3(1.9,.78,.14),p)*c*(.5+.6*p)+vec3(.2,.03,0.)*smoothstep(.12,.0,abs(k-.5));}}
+ else if(m<23.5){float k=n3(q*.46),j=n3(q*1.15+7.),c=max(smoothstep(.05,.012,abs(k-.5)),.75*smoothstep(.034,.008,abs(j-.5))),p=.5+.5*sin(t*1.9+k*26.-q.y*.35);b=mix(vec3(.13,.1,.15),vec3(.25,.18,.23),smoothstep(.42,.6,j));b=mix(b,vec3(1.,.36,.05),c);e=mix(vec3(1.25,.16,.02),vec3(1.9,.78,.14),p)*c*(.5+.6*p)+vec3(.2,.03,0.)*smoothstep(.12,.0,abs(k-.5));}
+ else{/* one look for each day of the week, sunday first */float w=q.y+q.x*.6,z=q.z;
+  if(m<24.5){float u=fract((z-abs(w)*.8)*.26-t*.55),c=smoothstep(.0,.05,u)*smoothstep(.36,.3,u);b=mix(vec3(.1,.5,.98),vec3(.36,.8,1.),smoothstep(-.8,1.2,w));b=mix(b,vec3(1.,.84,.2),c);e=vec3(1.,.7,.12)*c*.35;}
+  else if(m<25.5){float k=sin(z*.5+sin(w*1.2+t*.5)*1.3-t*.6);b=mix(vec3(.4,.38,.62),vec3(.6,.58,.8),smoothstep(-.1,.1,k));b=mix(b,vec3(.27,.25,.46),smoothstep(.72,.8,k));e=vec3(.1,.08,.22)*pow(.5+.5*sin(t*.9),3.);}
+  else if(m<26.5){float u=fract((z+w*.9)*.34-t*1.5),c=smoothstep(.0,.05,u)*smoothstep(.55,.5,u);b=mix(vec3(1.,.4,.04),vec3(1.,.72,.1),c);float s=smoothstep(.94,1.,sin(z*.8-t*9.));b=mix(b,vec3(1.),s*.7);e=vec3(1.,.42,.05)*(c*.25+s*.9);}
+  else if(m<27.5){float a=z-1.6-sin(t*1.3)*2.2+w*.7,c=smoothstep(-.06,.06,a);b=mix(vec3(.12,.72,.36),vec3(.98,.9,.3),c);b=mix(b,vec3(1.),smoothstep(.34,.24,abs(a)));e=vec3(.7,1.,.5)*smoothstep(.4,.1,abs(a))*.7;}
+  else if(m<28.5){vec2 g=floor(vec2(z*.95,w*1.05));float h=h3(vec3(g+31.,floor(t*2.4))),i=h3(vec3(g+7.,3.));b=mix(vec3(1.,.2,.66),vec3(.48,.16,.98),step(.45,i));b=mix(b,vec3(.1,.88,1.),step(.78,i));b*=mix(.62,1.12,h);e=b*b*step(.62,h)*1.1;}
+  else if(m<29.5){vec2 g=vec2(z*.6,w*.72),f=abs(fract(g)-.5),j=abs(fract(g+.5)-.5);float d=min(abs(f.x+f.y-.36),abs(max(f.x,f.y)-.3)),l=smoothstep(.055,.02,d),s=smoothstep(.9,1.,sin(z*.35+w*.3-t*1.1));b=mix(vec3(.98,.96,.9),vec3(.93,.68,.18),l);e=vec3(1.,.72,.25)*l*(.12+s*.9)+vec3(.25)*s;}
+  else{vec2 g=floor(vec2(z*1.25-t*2.2,w*1.25));float c=mod(g.x+g.y,2.),h=h3(vec3(g+17.,5.));b=mix(vec3(.13,.09,.18),vec3(.96,.13,.2),c);b=mix(b,vec3(1.,.86,.2),step(.86,h)*c);e=b*c*(.12+.6*step(.86,h)*(.5+.5*sin(t*6.+h*50.)));}}}
 vec3 camo(vec3 q){float a,b;if(uP<.5){q*=.62;a=n3(q);b=n3(q*1.15+9.);}else if(uP<1.5){q=floor(q*1.25)/1.25;a=n3(q*.6);b=n3(q*.8+5.);}else if(uP<2.5){a=.5+.5*sin(q.y*1.7+n3(q*.5)*6.);b=n3(q*.6+3.);}else if(uP<3.5){vec2 g=vec2(q.x*.8,q.y*.8);a=h3(vec3(floor(g+vec2(.5*mod(floor(g.y),2.),0.)),2.));b=n3(q*.35);}
  else if(uP<4.5){vec3 k=uC[0];k=mix(k,uC[1],smoothstep(.54,.57,n3(q*.62)));k=mix(k,uC[2],smoothstep(.55,.58,n3(q*.62+21.)));return mix(k,uC[3],smoothstep(.56,.59,n3(q*.62+47.)));}
  else if(uP<5.5){vec2 g=vec2(q.x*.75+q.z*.75,q.y*.8);g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g);float d=length((f-vec2(.5,.2))*vec2(1.,.84));vec3 k=mix(uC[1],uC[0],f.y);k=mix(k,uC[2],smoothstep(.8,.95,f.y));return mix(uC[3],k,smoothstep(.6,.52,d));}
@@ -3033,7 +3048,7 @@ const EV=t=>vats['E/'+t]||(vats['E/'+t]=new Vat('E/'+t,p=>enemyGeo(t,p),enemyPos
 let gateFx=null,gateLine=null,gateCol='#7dffad';
 let gearKey='',squad=[],foesA=new Map(),bulletL=[],flashL=[],bulletM,flashM,hitMark=0;
 const fitKey=()=>JSON.stringify(Object.assign({},data.fit,{pet:0}));
-function gearSig(){return[curW(),curS(),wLvl(curW()),curS()?wLvl(curS()):0,data.up.armor>=3,fitKey(),GX.det].join()}
+function gearSig(){return[curW(),curS(),wLvl(curW()),curS()?wLvl(curS()):0,data.up.armor>=3,fitKey(),GX.det,finKey(gunFin())].join()}
 function buildArmy(){const key=gearSig();if(key===gearKey)return;gearKey=key;dropVats('A/');dropVats('S/');AM.userData.setCamo(armyFit().camo)}
 /* everything this mission needs, built piece by piece behind the loading bar */
 function queueMission(n){
@@ -3565,7 +3580,7 @@ function studioInit(){
   studio={sc,cm,base,mat:charMaterial('woodland'),m:null,rot:.5,key:''};return true;
 }
 function gunPic(id,lv){
-  lv=lv||wLvl(id);const fin=gunFin(),key='g'+id+fin+lv;if(portraits[key])return portraits[key];if(!studioInit())return'';
+  lv=lv||wLvl(id);const fin=gunFin(),key='g'+id+finKey(fin)+lv;if(portraits[key])return portraits[key];if(!studioInit())return'';
   PR.setPixelRatio(1);PR.setSize(300,130,false);const G=newGeo();SEG=14;gunModel(G,frm([0,0,0]),id,fin,lv);SEG=8;const geo=finish3(G);geo.computeBoundingBox();const b=geo.boundingBox,m=new THREE.Mesh(geo,studio.mat),cx=(b.max.z+b.min.z)/2,cy=(b.max.y+b.min.y)/2,L=Math.max(b.max.z-b.min.z,9.5);
   studio.base.visible=false;if(studio.m)studio.m.visible=false;studio.sc.add(m);studio.cm.aspect=300/130;studio.cm.position.set(-L*.93,cy+L*.16,cx-L*.18);studio.cm.lookAt(0,cy,cx);studio.cm.updateProjectionMatrix();PR.render(studio.sc,studio.cm);studio.sc.remove(m);geo.dispose();return portraits[key]=PR.domElement.toDataURL();
 }
@@ -3807,7 +3822,7 @@ function autoDetect(){
 let gfxSave=0;
 document.addEventListener('input',e=>{const k=e.target.dataset.g;if(!k)return;GX[k]=+e.target.value;if(gd)gd[k]=GX[k];$('go_'+k).textContent=(GX[k]>0?'+':'')+GX[k];clearTimeout(gfxSave);gfxSave=setTimeout(saveSettings,250)});
 /* ---------- about, privacy and saved-game screens. Owner details live here (or in game-info.js next to the page) ---------- */
-const GAME_VERSION='2.9.0';
+const GAME_VERSION='2.9.1';
 const INFO=Object.assign({
   developer:'Abdullah',
   legalName:'Abdullah Alrashidi',
@@ -3922,26 +3937,28 @@ Object.assign(STR.ar,{end_n:'بلا نهاية {n}',end_start:'ابدأ بلا �
  q_kills:'اهزم {n} عدو',q_gates:'اعبر {n} بوابة',q_abil:'استخدم القدرات {n} مرات',q_wins:'اكسب {n} مهمات',q_barrels:'فجّر {n} براميل',q_spgates:'اعبر {n} بوابات خاصة',
  ch_t:'تحدي اليوم',ch_s:'نفس الخريطة والسلاح لكل اللاعبين. قوة الأعداء على قد مستواك',ch_go:'ابدأ التحدي',ch_best:'أفضل نتيجة لك اليوم',ch_prize:'جائزة أول فوز',ch_won:'أنجزت تحدي اليوم',ch_lost:'انتهى التحدي',ch_score:'نقاطك',ch_new:'رقم جديد لك اليوم',ch_share:'شارك نتيجتك',ch_wa:'أرسلها واتساب',ch_again:'أعد التحدي',ch_text:'لعبت تحدي اليوم في زحف الجيش وجبت {n} نقطة. تقدر تغلبني؟ {u}',ch_copied:'انتسخ النص، الصقه وين ما تبي',ch_next:'التحدي الجديد بعد {h} ساعة و{m} دقيقة',
  code_t:'نقل التقدم',code_s:'رمز يحفظ تقدمك أو ينقله لجهاز ثاني',code_mine:'رمز تقدمك',code_hint:'انسخ الرمز واحفظه في الملاحظات. اللي معه الرمز ياخذ نسخة من تقدمك، وأي تقدم بعد النسخ ما ينحفظ فيه.',code_copy:'انسخ الرمز',code_ok:'انتسخ الرمز',code_sel:'حدّدت لك الرمز، انسخه يدويًا',code_in:'استرجع تقدمك',code_ph:'الصق الرمز هنا',code_use:'استخدم الرمز',code_bad:'الرمز غير صحيح أو ناقص. انسخه كامل وجرّب مرة ثانية',code_sure:'سيحل هذا الرمز مكان تقدمك الحالي. متأكد؟',
- pin_t:'لا يضيع تقدمك',pin_s:'سفاري ممكن يمسح تقدمك إذا غبت عن اللعبة أيام. ثبّتها: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وانقل تقدمك لها بالرمز',lockDay:'من المكافآت اليومية',
+ pin_t:'لا يضيع تقدمك',pin_s:'سفاري ممكن يمسح تقدمك إذا غبت عن اللعبة أيام. ثبّتها: زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وانقل تقدمك لها بالرمز',day_pet:'{s} صار معك! تلقاه في المهمات والشاشة الرئيسية',day_gun:'مبروك، كملت 7 أيام! طلاء {s} صار لك، ويتغير شكله كل يوم',lockDay:'هدية تسجيل الدخول: اليوم {n}',k_days:'أيام الأسبوع',
  k_ocean:'محيط',k_candy:'حلوى',k_sunset:'غروب',k_galaxy:'مجرّة'});
 Object.assign(STR.en,{end_n:'Endless {n}',end_start:'Start endless {n}',end_open:'Victory screen',end_t:'Game complete!',end_s:'All one hundred missions are done. The army is proud of you, commander',end_b:'Bosses beaten',end_g:'Gates passed',end_best:'Your best in endless',end_more:'Endless mode',end_hint:'Missions from places you know, each harder than the last. How far can you go?',end_text:'I finished all 100 missions in Army March and beat {k} enemies. Can you catch up? {u}',r_t1:'1 medal',day_t:'Daily',day_r:'Reward every day',day_n:'Day {n}',day_get:'Collect today’s reward',day_done:'Collected. A new one arrives tomorrow',day_keep:'Miss a day and you continue where you stopped',day_q:'Today’s tasks',day_all:'Finish all three: {s}',day_claim:'Collect',
  q_kills:'Defeat {n} enemies',q_gates:'Pass {n} gates',q_abil:'Use abilities {n} times',q_wins:'Win {n} missions',q_barrels:'Blow up {n} barrels',q_spgates:'Pass {n} special gates',
  ch_t:'Challenge of the day',ch_s:'Same map and weapon for every player. Enemy strength follows your level',ch_go:'Start the challenge',ch_best:'Your best today',ch_prize:'First win reward',ch_won:'Challenge complete',ch_lost:'Challenge over',ch_score:'Your score',ch_new:'Your new best today',ch_share:'Share your score',ch_wa:'Send on WhatsApp',ch_again:'Play it again',ch_text:'I scored {n} in today’s Army March challenge. Can you beat me? {u}',ch_copied:'Text copied. Paste it anywhere',ch_next:'Next challenge in {h} h {m} min',
  code_t:'Move progress',code_s:'A code that backs up your progress or moves it to another device',code_mine:'Your progress code',code_hint:'Copy the code and keep it in your notes. Anyone who has it gets a copy of your progress, and it does not include anything you do after copying.',code_copy:'Copy code',code_ok:'Code copied',code_sel:'The code is selected. Copy it by hand',code_in:'Restore progress',code_ph:'Paste the code here',code_use:'Use code',code_bad:'This code is wrong or incomplete. Copy all of it and try again',code_sure:'This code will replace your current progress. Are you sure?',
- pin_t:'Keep your progress safe',pin_s:'Safari may erase your progress if you stay away for days. Install the game: Share, then Add to Home Screen. Then move your progress there with the code',lockDay:'From daily rewards',
+ pin_t:'Keep your progress safe',pin_s:'Safari may erase your progress if you stay away for days. Install the game: Share, then Add to Home Screen. Then move your progress there with the code',day_pet:'{s} is with you now! Look for it in missions and on the title screen',day_gun:'Seven days done! The {s} paint is yours, with a new look every day',lockDay:'Login gift: day {n}',k_days:'Seven Days',
  k_ocean:'Ocean',k_candy:'Candy',k_sunset:'Sunset',k_galaxy:'Galaxy'});
-const DAYR=['c:300','p:2','t:1','c:700','p:4','t:3','look'],LOOKS=[],CHPRIZE=['c:600','t:1'],ALLQ=['p:3','t:1'];
+const DAYR=['c:300','p:2','pet','c:700','p:4','t:3','look'],CHPRIZE=['c:600','t:1'],ALLQ=['p:3','t:1'];
 const QPOOL={kills:['target',u=>150+Math.min(u,50)*5,s=>s.kills],gates:['compass',()=>12,s=>s.gates],abil:['energy',()=>6,s=>s.abil],wins:['flag',()=>2,()=>data.daily.wins],barrels:['bomb',()=>4,s=>s.barrels],spgates:['mystery',()=>4,s=>s.spgates]};
 /* the player's own calendar day as a running number */
 const dayNo=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)};
-const DAILY0=()=>({day:0,last:0,step:0,look:0,wins:0,q:[],all:0,best:0,won:0});
-function cleanDaily(d){const o=DAILY0();d=d&&typeof d==='object'?d:{};for(const k of['day','last','step','look','wins','all','best','won'])o[k]=Math.max(0,Math.floor(+d[k])||0);o.step%=7;
+const DAILY0=()=>({day:0,last:0,step:0,look:0,pf:0,wins:0,q:[],all:0,best:0,won:0});
+function cleanDaily(d){const o=DAILY0();d=d&&typeof d==='object'?d:{};for(const k of['day','last','step','look','pf','wins','all','best','won'])o[k]=Math.max(0,Math.floor(+d[k])||0);o.step%=7;
   if(Array.isArray(d.q))o.q=d.q.filter(q=>q&&QPOOL[q.k]).slice(0,3).map(q=>({k:q.k,n:Math.max(1,Math.floor(+q.n)||1),b:Math.max(0,Math.floor(+q.b)||0),got:q.got?1:0}));return o}
 function today(){const D1=data.daily=data.daily&&data.daily.q?data.daily:cleanDaily(data.daily),n=dayNo();
   if(D1.day!==n){D1.day=n;D1.best=D1.won=D1.all=0;const r=rng(n*37+5),K=Object.keys(QPOOL).filter(k=>k!=='kills'),q=['kills'];while(q.length<3)q.push(K.splice(Math.floor(r()*K.length),1)[0]);D1.q=q.map(k=>({k,n:QPOOL[k][1](data.unlocked),b:QPOOL[k][2](data.stats),got:0}))}
   return D1}
 const qNow=q=>clampN(QPOOL[q.k][2](data.stats)-q.b,0,q.n),qPay=()=>200+Math.min(data.unlocked,60)*15,dayOpen=()=>today().last<dayNo();
-const dayCode=(i,D1)=>DAYR[i]!=='look'?DAYR[i]:LOOKS[D1.look]||'c:5000';
+COS.skin.days={day:7};
+/* the third login brings a pet and the seventh a paint nobody can buy; once owned, those days pay out instead */
+const dayCode=(i,D1)=>DAYR[i]==='pet'?(data.cos.includes('pet:fox')?'t:1':'pet:fox'):DAYR[i]==='look'?(data.cos.includes('skin:days')?'c:5000':'skin:days'):DAYR[i];
 const dayAlert=()=>{const D1=today();return weekAlert()||dayOpen()||D1.q.some(q=>!q.got&&qNow(q)>=q.n)||!D1.all&&D1.q.every(q=>q.got)};
 const rewardIcon=c=>({c:'coin',p:'gear',t:'medal'}[c[0]+(c[1]===':'?'':'x')]||'shirt');
 const payAll=l=>{l.forEach(give);checkAll();autosave();sfx('coin')};
@@ -3963,7 +3980,7 @@ function endingScreen(){const s=data.stats,r=state==='over'&&lastResult&&lastRes
 const shareRow=(n,t=shareText(n))=>`<div class="two">${btn('chshare',T('ch_share'),'',0,'share')}<a class="wa" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">${T('ch_wa')}</a></div>${note?`<p class="hint" role="status">${note}</p>`:''}`;
 const iosWeb=()=>window.GAME_SITE&&/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
 function dailyScreen(){const D1=today(),open=dayOpen(),d=new Date(),left=1440-d.getHours()*60-d.getMinutes(),p=qPay();
-  return topbar(T('day_t'),'cal')+`<section class="paper"><h3>${icon('crate')} ${T('day_r')}</h3><div class="week">${DAYR.map((_,i)=>{const c=dayCode(i,D1),past=open?i<D1.step:i<(D1.step||7),now=open&&i===D1.step;return`<div class="${past?'past':now?'now':''} ${i===6?'last':''}"><small>${T('day_n',{n:i+1})}</small>${icon(past?'check':rewardIcon(c))}<b>${/^[cpt]:/.test(c)?c.slice(2):T('k_'+c.split(':')[1])}</b></div>`}).join('')}</div>${btn('dayget',T(open?'day_get':'day_done'),open?'main':'',!open,open?'crate':'check')}<p class="hint">${T('day_keep')}</p></section>${weekOpen()?weekCard():''}
+  return topbar(T('day_t'),'cal')+`<section class="paper"><h3>${icon('crate')} ${T('day_r')}</h3><div class="week">${DAYR.map((_,i)=>{const c=dayCode(i,D1),past=open?i<D1.step:i<(D1.step||7),now=open&&i===D1.step;return`<div class="${past?'past':now?'now':''} ${i===6?'last':''}"><small>${T('day_n',{n:i+1})}</small>${!past&&c==='skin:days'&&GL?`<img alt="" class="wkg" src="${gunFinPic('days')}">`:!past&&c==='pet:fox'&&GL?`<img alt="" class="wkp" src="${petPic('fox')}">`:icon(past?'check':c==='pet:fox'?'paw':rewardIcon(c))}<b>${past&&i===2&&D1.pf&1?T('k_fox'):past&&i===6&&D1.pf&2?T('k_days'):/^[cpt]:/.test(c)?c.slice(2):T('k_'+c.split(':')[1])}</b></div>`}).join('')}</div>${btn('dayget',T(open?'day_get':'day_done'),open?'main':'',!open,open?'crate':'check')}${!open&&D1.step===3&&D1.pf&1?`<p class="daywin">${icon('paw')}<span>${T('day_pet',{s:T('k_fox')})}</span></p>`:!open&&D1.step===0&&D1.pf&2?`<p class="daywin">${icon('rifle')}<span>${T('day_gun',{s:T('k_days')})}</span></p>`:''}<p class="hint">${T('day_keep')}</p></section>${weekOpen()?weekCard():''}
   <section class="paper"><h3>${icon('flag')} ${T('day_q')}</h3>${D1.q.map((q,i)=>{const v=qNow(q),ok=v>=q.n;return`<div class="task ${q.got?'got':''}"><div class="info"><strong>${T('q_'+q.k,{n:q.n})}</strong>${bar(v/q.n)}<small>${v}/${q.n} · ${rewardText('c:'+p)}</small></div>${q.got?icon('check'):btn('dayq:'+i,T('day_claim'),ok?'cont':'',!ok)}</div>`}).join('')}
   <div class="task ${D1.all?'got':''}"><div class="info"><strong>${T('day_all',{s:ALLQ.map(rewardText).join(' · ')})}</strong></div>${D1.all?icon('check'):btn('dayall',T('day_claim'),'',!D1.q.every(q=>q.got))}</div></section>
   <section class="paper"><h3>${icon('target')} ${T('ch_t')}</h3><p>${T('ch_s')}</p>${chCard()}<p>${T('ch_prize')}: <b>${CHPRIZE.map(rewardText).join(' · ')}</b> ${D1.won?icon('check'):''}</p>${D1.best?`<p>${T('ch_best')}: <b>${D1.best}</b></p>${shareRow(D1.best)}`:''}${btn('chgo',T(D1.best?'ch_again':'ch_go'),'main',!GL,'play')}<p class="hint">${T('ch_next',{h:Math.floor(left/60),m:left%60})}</p></section>
@@ -3981,7 +3998,7 @@ function codeScreen(){return topbar(T('code_t'),'key')+`<section class="paper"><
 const copyText=(t,ok,no)=>{const f=()=>{let y=0;try{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(e);e.select();y=document.execCommand('copy');e.remove()}catch(q){}y?ok():no&&no()};try{navigator.clipboard.writeText(t).then(ok,f)}catch(e){f()}};
 const setNote=t=>{const y=panel.scrollTop,s=screen;note=t;show(s);panel.scrollTop=y};
 function dayAct(k,v){const D1=today();
-  if(k==='dayget'){if(!dayOpen())return;const c=dayCode(D1.step,D1);if(DAYR[D1.step]==='look')D1.look++;D1.last=dayNo();D1.step=(D1.step+1)%7;payAll([c]);setNote('')}
+  if(k==='dayget'){if(!dayOpen())return;const c=dayCode(D1.step,D1);if(DAYR[D1.step]==='look')D1.look++;if(D1.step===0)D1.pf=0;if(c==='pet:fox')D1.pf|=1;if(c==='skin:days')D1.pf|=2;D1.last=dayNo();D1.step=(D1.step+1)%7;payAll([c]);setNote('')}
   else if(k==='dayq'){const q=D1.q[+v];if(!q||q.got||qNow(q)<q.n)return;q.got=1;payAll(['c:'+qPay()]);setNote('')}
   else if(k==='dayall'){if(D1.all||!D1.q.every(q=>q.got))return;D1.all=1;payAll(ALLQ);setNote('')}
   else if(k==='chgo'){note='';if(GL){if(state!=='menu'){R=null;state='menu';FXclear()}playDaily()}}
@@ -4394,7 +4411,7 @@ const MRND=5,MDAY=400,MCH=250,CHP=n=>['c:3000','p:3',...(n%3?[]:['t:1'])];
 COS.skin.mgmagma={mw:0};COS.emblem.mgcomet={mw:1};COS.skin.mgtide={mw:2};COS.emblem.mgmask={mw:3};COS.skin.mgsunset={mw:4};
 ICONS.freeze=ICONS.freeze||'<path d="M12 2v20M3 7l18 10M21 7L3 17M9 4l3 3 3-3M9 20l3-3 3 3"/>';ICONS.mgcomet='<path d="M15 9l1.500 3 3.500.5-2.500 2.500.6 3.500-3.100-1.700-3.100 1.700.6-3.500L10 12.500l3.500-.5z"/><path d="M10 9L3 2M7 12L2 8M13 6l-4-4"/>';ICONS.mgmask='<path d="M3 7c6-2 12-2 18 0 0 6-2 9-5 9-2 0-3-2-4-3-1 1-2 3-4 3-3 0-5-3-5-9z"/><path d="M7 10h2M15 10h2"/>';
 Object.assign(FINISH,{mgmagma:['#ffffff','#ffffff','#3a1822',M_LAVA],mgtide:['#1fc8c0','#eafff8','#123a6a'],mgsunset:['#ff6ab0','#ffb03a','#4a1a6a']});
-SKSW.mgmagma=['#2a1f2c','#ff6a1a','#ffc23a'];
+SKSW.days=DAYC;SKSW.mgmagma=['#2a1f2c','#ff6a1a','#ffc23a'];
 const MW1=()=>({w:0,p:0,g:0,x:0,r:0,d:0,c:[0,0,0],cup:{}});
 {const c0=cleanArc,A0=ARC0;ARC0=()=>Object.assign(A0(),{mw:MW1()});cleanArc=d=>{const o=c0(d),q=d&&d.mw,n=(v,m)=>clampN(Math.floor(+v)||0,0,m),e=o.mw=MW1();if(q&&typeof q==='object'){e.w=n(q.w,1e6);e.p=n(q.p,1e6);e.g=n(q.g,7);e.x=n(q.x,1e4);e.r=n(q.r,1e4);e.d=n(q.d,1e6);if(Array.isArray(q.c))e.c=[0,1,2].map(i=>n(q.c[i],999));for(const id in ARC)if(q.cup&&q.cup[id])e.cup[id]=1}return o}}
 function MW(){const A=AG(),q=A.mw||(A.mw=MW1()),w=mWeek(),d=dayNo();if(w>q.w){q.w=w;q.p=q.g=q.x=0}if(d>q.d){q.d=d;q.r=0;q.c=[0,0,0]}return q}
@@ -4514,7 +4531,7 @@ function petDrop(){if(PETS.box){scene.remove(PETS.box);PETS.box.geometry.dispose
 const petHide=()=>{if(PETS.o)PETS.o.visible=false;if(PETS.box)PETS.box.visible=false};
 /* called every frame on the title screen and in missions, never in the simulation */
 function petStep(dt){
-  let id=data.fit.pet;if(!COS.pet[id]&&id!=='fox'||id==='none'||!cosOpen('pet',id))id='';
+  let id=data.fit.pet;if(!COS.pet[id]||id==='none'||!cosOpen('pet',id))id='';
   const sig=id+(id==='hashi'?data.fit.patch:'');if(PETS.id!==sig){petDrop();PETS.id=sig;if(id){PETS.o=petObj(id);scene.add(PETS.o);PETS.mode=''}}
   const P=PETS,o=P.o;if(!o)return;const u=o.userData,fly=PETFLY[id],t=P.t+=dt,md=R?'run':'menu',k1=1-Math.exp(-dt*3.4);o.visible=true;P.joy=Math.max(0,P.joy-dt);let ry=0,sc=u.k;
   if(!R){const wide=W/H>1.1,s=settings.lang==='en'?1:-1;P.x=s*(wide?11:fly?7.6:6.6);P.z=idle+(wide?-4:-8);P.y=fly?(wide?17:15.6)+Math.sin(t*1.4)*.8:wide?6:11.4;P.run=0;ry=-s*.2+Math.sin(t*.5)*.18;sc*=id==='dragon'?.375:id==='parrot'?.33:wide?.44:.38;
@@ -4533,7 +4550,7 @@ function petPic(id){const key='pet/'+id;if(portraits[key])return portraits[key];
 /* the drawer in the wardrobe */
 function petDrawer(){const on=cosOpen('pet',data.fit.pet)?data.fit.pet:'none';
   return`<div class="skgrid">${['none','fox','hashi','dragon','parrot'].map(i=>{const u=COS.pet[i],op=cosOpen('pet',i),wk=u&&u.mw!==undefined,sel=on===i;
-    return`<button type="button" class="skc ${sel?'sel':''} ${op?'':'shut'} ${wk?'nz nzw':u&&u.g?'nz':''} ${i==='none'?'none':''}" data-a="${op?'wear:'+i:wk?'arcm':'arc:'+u.g}" style="--a:#7be0c8;--b:#2f6aa8">${i==='none'?icon('close'):`<img alt="" src="${GL?petPic(i):''}">`}${wk||u&&u.g?`<em class="nzp">${icon('pad')}</em>`:''}<span>${T('k_'+i)}</span><small>${sel?icon('check')+(i==='none'?'':T('pet_on')):op?(i==='none'?'':T('pet_take')):icon('lock')+(wk?weekLeft(u.mw,'pet:'+i):T('lockArc',{s:T('s_'+u.g),n:u.n})+` \u2066(${aG(u.g).l}/${u.n})\u2069`)}</small></button>`}).join('')}</div><p class="hint">${T('pet_note')}</p>`}
+    return`<button type="button" class="skc ${sel?'sel':''} ${op?'':'shut'} ${wk?'nz nzw':u&&u.g?'nz':''} ${i==='none'?'none':''}" data-a="${op?'wear:'+i:wk?'arcm':u.day?'go:daily':'arc:'+u.g}" style="--a:#7be0c8;--b:#2f6aa8">${i==='none'?icon('close'):`<img alt="" src="${GL?petPic(i):''}">`}${wk||u&&u.g?`<em class="nzp">${icon('pad')}</em>`:''}<span>${T('k_'+i)}</span><small>${sel?icon('check')+(i==='none'?'':T('pet_on')):op?(i==='none'?'':T('pet_take')):icon('lock')+(wk?weekLeft(u.mw,'pet:'+i):u.day?T('lockDay',{n:u.day}):T('lockArc',{s:T('s_'+u.g),n:u.n})+` \u2066(${aG(u.g).l}/${u.n})\u2069`)}</small></button>`}).join('')}</div><p class="hint">${T('pet_note')}</p>`}
 /* ---------- save system ---------- */
 let storageOK=true;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){storageOK=false;return null}};
@@ -4631,7 +4648,7 @@ function hq(){
   if(tab==='look'){if(!COS[lookTab])lookTab='set';const it=COS[lookTab]||{};
     h+=`<div id="stage" ${lookTab==='drone'?`data-drone="${data.fit.drone}"`:lookTab==='pet'&&data.fit.pet!=='none'&&cosOpen('pet',data.fit.pet)?`data-pet="${data.fit.pet}"`:''}><small>${T(lookTab==='drone'?'dragRotate2':lookTab==='pet'?'arc_turn':'dragRotate')}</small></div><div class="chips">${['set','pet',...Object.keys(COS).filter(c=>c!=='pet')].map(c=>`<button type="button" data-a="lk:${c}" class="${lookTab===c?'on':''} ${c==='set'?'cset':''}">${c==='set'?icon('crown'):''}${T('cos_'+c)}</button>`).join('')}</div>${lookTab==='set'?setDrawer():lookTab==='pet'?petDrawer():`<div class="opts">${Object.keys(it).map(i=>{const u=it[i],open=cosOpen(lookTab,i),sel=data.fit[lookTab]===i;
       const sw=lookTab==='patch'?`<i class="sw"><b style="background:${PATCH[i]}"></b></i>`:lookTab==='skin'?`<i class="sw">${(i==='auto'?SKSW[SKINS[setOn()].fin]||FINISH[SKINS[setOn()].fin].slice(0,2):SKSW[i]||FINISH[i].slice(0,2)).map(c=>`<b style="background:${c}"></b>`).join('')}</i>`:lookTab==='emblem'?icon(i):'';
-      return`<button type="button" data-a="wear:${i}" class="${sel?'on':''} ${open?'':'shut'}" ${!open&&!(u.t&&data.tokens>=u.t)?'aria-disabled="true"':''}>${sw}<span>${T('k_'+i)}</span>${open?'':`<small>${icon('lock')}${u.g?T('lockArc',{s:T('s_'+u.g),n:u.n}):u.sp?T('lockStamp',{n:u.sp}):u.mw!==undefined?T('lockWeek',{s:ROT[u.mw].map(k=>T('s_'+k)).join(' + ')}):u.day?T('lockDay'):u.ch?T('lockCh',{n:u.ch}):u.alb?T('lockAlb'):u.t?T('lockTok',{n:u.t}):u.l?T('lockLvl',{n:u.l}):u.k?T('lockMile',{n:u.k}):u.m?T('lockSide',{s:T('s_'+u.m),n:u.s}):T('h_'+u.a)}</small>`}</button>`}).join('')}</div>`}${lookTab==='pet'?'':`<p class="hint">${T('cosNote')}</p>`}`}
+      return`<button type="button" data-a="wear:${i}" class="${sel?'on':''} ${open?'':'shut'}" ${!open&&!(u.t&&data.tokens>=u.t)?'aria-disabled="true"':''}>${sw}<span>${T('k_'+i)}</span>${open?'':`<small>${icon('lock')}${u.g?T('lockArc',{s:T('s_'+u.g),n:u.n}):u.sp?T('lockStamp',{n:u.sp}):u.mw!==undefined?T('lockWeek',{s:ROT[u.mw].map(k=>T('s_'+k)).join(' + ')}):u.day?T('lockDay',{n:u.day}):u.ch?T('lockCh',{n:u.ch}):u.alb?T('lockAlb'):u.t?T('lockTok',{n:u.t}):u.l?T('lockLvl',{n:u.l}):u.k?T('lockMile',{n:u.k}):u.m?T('lockSide',{s:T('s_'+u.m),n:u.s}):T('h_'+u.a)}</small>`}</button>`}).join('')}</div>`}${lookTab==='pet'?'':`<p class="hint">${T('cosNote')}</p>`}`}
   if(tab==='ach'){h+=albChip();const all=Object.keys(ACH),got=all.filter(k=>data.ach[k]).length;
     h+=`<div class="total"><strong>${T('total')}</strong><b>${Math.round(got/all.length*100)}%</b>${bar(got/all.length)}<small>${T('unlockedN',{a:got,b:all.length})}</small></div><div class="chips">${ACATS.map(c=>{const q=all.filter(k=>ACH[k].g===c);return`<button type="button" data-a="ac:${c}" class="${achCat===c?'on':''}">${T('cat_'+c)} ${q.filter(k=>data.ach[k]).length}/${q.length}</button>`}).join('')}</div>`+
     all.filter(k=>ACH[k].g===achCat).map(k=>{const a=ACH[k],v=Math.min(a.n,data.stats[a.s]||0),r=cosReward(k),ok=data.ach[k];return`<div class="card ${ok?'on':'dim'}"><div class="badge ab_${a.g}">${icon(a.ic)}</div><div class="info"><strong>${T('h_'+k)}</strong><small>${T('hd_'+k)}</small>${bar(v/a.n)}<small>${icon('medal')} ${a.t} ${icon('coin')} ${a.c}${r.length?' · '+r.join(' · '):''}</small></div>${ok?`<span class="done">${icon('medal')}</span>`:`<b class="num sm">${v}/${a.n}</b>`}</div>`}).join('')}
